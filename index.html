@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{background:#1a1a1a}
+  html,body{background:#f9f9f9}
   body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   main{max-width:1920px;margin:0 auto}
   .page{position:relative;width:100%;aspect-ratio:1920/1080;container-type:inline-size;overflow:hidden;background:#fff}
@@ -39,10 +39,259 @@
   /* Brand Story clocks: all three hands turn (fast-forward) */
   .clk{position:absolute;width:7.5%;height:13.3333%;overflow:visible;pointer-events:none;filter:drop-shadow(0 .12vw .1vw rgba(0,0,0,.28))}
   h2.t{font-size:calc(var(--s) / 1920 * 100cqw)}
+
+  /* ---- website chrome ---- */
+  :root{--pink:#e61b5a;--blue:#5aa8e0;--ink:#141414;--paper:#f9f9f9;--nav:64px}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{padding-top:var(--nav)}
+  .nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.06);transition:box-shadow .3s ease,background .3s ease}
+  .nav.scrolled{background:rgba(255,255,255,.94);box-shadow:0 6px 24px rgba(0,0,0,.07)}
+  .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--pink);transform-origin:0 50%;transform:scaleX(0)}
+  .menu li{position:relative}
+  .sub{position:absolute;top:100%;left:50%;min-width:220px;list-style:none;padding:10px;background:#fff;border:1px solid rgba(0,0,0,.07);box-shadow:0 14px 34px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .menu .sub a{padding:10px 12px;font-size:15px;color:#333;display:flex;gap:10px;align-items:baseline;white-space:nowrap}
+  .menu .sub a::after{display:none}
+  .menu .sub a small{font-size:12px;color:#999;font-weight:600}
+  .menu .sub a:hover{background:#f6f6f6}
+  .nav-in{max-width:1920px;height:100%;margin:0 auto;padding:0 clamp(16px,4.8vw,93px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .logo{font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo img{width:34px;height:34px;border-radius:50%;display:block;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .menu{display:flex;gap:clamp(18px,3vw,44px);list-style:none}
+  .menu a{position:relative;display:block;padding:8px 0;color:#555;font-size:16px;font-weight:500;text-decoration:none;transition:color .2s}
+  .menu a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--pink);transform:scaleX(0);transition:transform .25s ease}
+  .menu a:hover,.menu a.on{color:var(--ink)}
+  .menu a.on::after,.menu a:hover::after{transform:scaleX(1)}
+  .burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;margin-right:-10px}
+  .burger span{display:block;width:22px;height:2px;margin:5px auto;background:var(--ink);transition:transform .25s,opacity .25s}
+  .nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.open .burger span:nth-child(2){opacity:0}
+  .nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media (max-width:720px){
+    .burger{display:block}
+    .menu{position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;gap:0;padding:8px 20px 16px;background:rgba(255,255,255,.97);border-bottom:1px solid rgba(0,0,0,.06);display:none}
+    .nav.open .menu{display:flex}
+    .menu a{padding:14px 0;font-size:17px}
+    .menu a::after{display:none}
+    .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 6px 14px;min-width:0;background:none}
+    .menu .sub a{padding:10px 0;font-size:15px}
+  }
+  a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+  /* project index: built on the same 1920x1080 grid as the pages */
+  .works{background:var(--paper)}
+  .works .u{font-size:calc(1cqw / 19.2)}
+  .works-head{position:absolute;left:4.844%;top:9.6%;right:4.844%;display:flex;align-items:flex-end;justify-content:space-between;}
+  .works-head h2{font-size:calc(56/19.2*1cqw);font-weight:600;line-height:1;color:var(--ink);letter-spacing:-.01em}
+  .works-head p{font-size:calc(23/19.2*1cqw);color:#666;line-height:1}
+  /* project ring carousel (dark) */
+  .works{background:#0b0d12;color:#fff}
+  .works .works-head h2{color:#fff}
+  .ring{position:absolute;inset:38% 0 21% 0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+  .ring.drag{cursor:grabbing}
+  .rc{position:absolute;left:50%;top:50%;width:calc(560/19.2*1cqw);aspect-ratio:16/10;margin:calc(-175/19.2*1cqw) 0 0 calc(-280/19.2*1cqw);overflow:hidden;background:#1a1d24;box-shadow:0 calc(18/19.2*1cqw) calc(50/19.2*1cqw) rgba(0,0,0,.55);will-change:transform,opacity,filter}
+  .rc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+  .rc.front{outline:calc(2/19.2*1cqw) solid rgba(255,255,255,.9);outline-offset:calc(6/19.2*1cqw)}
+  .rc.front::after{content:"View Project →";position:absolute;left:calc(26/19.2*1cqw);bottom:calc(22/19.2*1cqw);font-size:calc(22/19.2*1cqw);font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);opacity:0;transition:opacity .3s}
+  .rc.front:hover::after{opacity:1}
+  .ring-label{position:absolute;left:0;right:0;bottom:12.9%;line-height:1;text-align:center;font-family:inherit;font-size:calc(42/19.2*1cqw);font-weight:600;letter-spacing:.01em;color:#8b8f99}
+  .ring-label b{color:#fff;font-weight:600}
+  .ring-desc{position:absolute;left:25%;right:25%;bottom:8.6%;line-height:1.4;text-align:center;font-size:calc(22/19.2*1cqw);color:#7a7f8a;word-break:keep-all}
+  .chips{position:absolute;left:50%;top:16.5%;transform:translateX(-50%);display:flex;gap:calc(34/19.2*1cqw);white-space:nowrap}
+  .chips button{position:relative;font-family:inherit;font-size:calc(17/19.2*1cqw);font-weight:600;letter-spacing:.01em;padding:calc(6/19.2*1cqw) 0;border:0;border-radius:0;background:none;color:#7d818b;cursor:pointer;transition:color .2s}
+  .chips button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(2/19.2*1cqw);background:#fff;transform:scaleX(0);transform-origin:50% 50%;transition:transform .3s ease}
+  .chips button:hover{color:#d0d3d9}
+  .chips button.on{color:#fff}
+  .chips button.on::after{transform:scaleX(1)}
+
+  /* footer / contact: compact, same palette as the About page */
+  .foot{background:#f9f9f9;color:var(--ink);border-top:1px solid #e6e6e6;max-width:1920px;margin:0 auto}
+  .foot-in{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding:12px clamp(60px,5vw,90px) 12px clamp(20px,4.8vw,93px)}
+  .foot-name{font-size:12px;font-weight:800;letter-spacing:.04em}
+  .foot-name small{margin-left:8px;font-size:11px;font-weight:400;color:#888;letter-spacing:0}
+  .links{display:flex;gap:4px 20px;flex-wrap:wrap}
+  .links a{color:var(--ink);text-decoration:none;font-size:12px;font-weight:500;display:inline-flex;gap:6px;align-items:baseline}
+  .links a span{font-size:11px;color:#888;font-weight:400}
+  .links a:hover{color:var(--pink)}
+  /* back to top */
+  .top{position:fixed;right:clamp(12px,1.6vw,24px);bottom:clamp(12px,1.6vw,24px);z-index:40;width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.1);background:#fff;color:var(--ink);font-size:15px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+  .top.show{opacity:1;transform:none;pointer-events:auto}
+  .top:hover{background:#f2f2f2}
+
+
+  /* ---- project detail views ---- */
+  [hidden]{display:none!important}
+  button,input,select,textarea{font-family:inherit}
+  .case{margin:0 auto;background:#fff;color:var(--ink);padding-bottom:48px}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 64px}
+  .cs-head{padding-top:88px;padding-bottom:56px}
+  .back{display:inline-block;margin-bottom:56px;color:#666;text-decoration:none;font-size:18px;font-weight:500;padding:6px 0}
+  .back:hover{color:var(--ink)}
+  .cs-label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.08em}
+  .cs-label i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .cs-head h1{margin-top:0;font-size:112px;line-height:1;font-weight:800;letter-spacing:-.03em}
+  .lead{text-align:justify;text-justify:inter-word;margin-top:16px;max-width:none;font-size:26px;line-height:1.55;color:#333;word-break:keep-all}
+  .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid #e5e5e5}
+  .meta dt{font-size:16px;color:#888;font-weight:600;letter-spacing:.04em}
+  .meta dd{margin-top:8px;font-size:21px;font-weight:500;word-break:keep-all}
+  .cs-hero{margin:0}
+  .case:not([hidden]) .cs-hero img{animation:heroIn 1.4s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes heroIn{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
+  .cs-hero{overflow:hidden}
+  .case:not([hidden]) .cs-head>*{animation:headIn .9s cubic-bezier(.2,.7,.2,1) both}
+  .cs-head>*:nth-child(2){animation-delay:.05s!important}.cs-head>*:nth-child(3){animation-delay:.12s!important}.cs-head>*:nth-child(4){animation-delay:.2s!important}.cs-head>*:nth-child(5){animation-delay:.28s!important}
+  @keyframes headIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.case .cs-hero img,.case .cs-head>*{animation:none!important}}
+  .cs-hero img{display:block;width:100%;height:auto;background:#eee}
+  .cs-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:140px}
+  .cs-sec.wide{grid-template-columns:minmax(0,1fr)}
+  .cs-sec.wide .cs-txt{position:static;max-width:none}
+  .cs-txt{position:static;max-width:none}
+  .cs-no{display:block;font-size:18px;font-weight:700;color:#999;letter-spacing:.06em}
+  .cs-txt h2{margin-top:8px;font-size:52px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .cs-txt p+p{margin-top:18px}.cs-txt p{text-align:justify;text-justify:inter-word;margin-top:12px;font-size:21px;line-height:1.75;color:#444;word-break:keep-all}
+  .cs-media{display:grid;gap:24px;min-width:0}
+  .fig{position:relative;margin:0;overflow:hidden;background:#f2f2f2}
+  .fig img{display:block;width:100%;height:auto}
+  .fig[data-zoom]{cursor:zoom-in}
+  .fig[data-zoom] img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .fig[data-zoom]:hover img{transform:scale(1.025)}
+  .fig.soft{background:#f9f9f9}
+  .fig.cut,.case .fig.cut{background:transparent}
+  .cs-hero[data-zoom]{cursor:zoom-in}
+  .pair{display:grid;grid-template-columns:minmax(0,1121fr) minmax(0,1104fr);gap:14px}
+  .motifs{position:relative;aspect-ratio:1750/542}
+  .motifs .fig{position:absolute;background:transparent}
+  .motifs .fig img{width:100%;height:100%;object-fit:contain}
+  .pair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cs-full{padding-top:128px}
+  .app-row{display:flex;justify-content:center;align-items:flex-start;gap:48px}
+  .app-row .dc-wrap{padding:0;flex:none}
+  .app-row>.fig{flex:none;height:560px;width:auto;background:none}
+  .app-row>.fig img{height:560px;width:auto;aspect-ratio:auto!important}
+  .jrow{display:flex;gap:24px;align-items:flex-start}
+  .jrow .fig{min-width:0}
+  .fig.dark{background:#000}
+  .fig.clocks{background:#f9f9f9}
+  .hands{position:absolute;overflow:visible;pointer-events:none;filter:drop-shadow(0 .25vw .2vw rgba(0,0,0,.25))}
+  .g2,.g3{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g2.r-6-4{grid-template-columns:minmax(0,1205fr) minmax(0,715fr)}
+  .g2.r-7-3{grid-template-columns:minmax(0,1312fr) minmax(0,608fr)}
+  .vi{display:grid;gap:24px;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:150px}
+  .vi .fig img{height:100%;object-fit:cover;aspect-ratio:auto!important}
+  .vi .a{grid-column:span 5;grid-row:span 5}
+  .vi .b{grid-column:span 7;grid-row:span 3}
+  .vi .c{grid-column:span 3;grid-row:span 2}
+  .vi .d{grid-column:span 4;grid-row:span 2}
+  .vi .e{grid-column:span 12;grid-row:span 4}
+  .vi .e img{object-position:50% 35%}
+  .cs-next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:200px}
+  .cs-next a{display:block;padding:14px 18px;border:1px solid #e5e5e5;color:var(--ink);text-decoration:none;transition:background .25s,border-color .25s}
+  .cs-next a:hover{background:#f7f7f7;border-color:#cfcfcf}
+  .cs-next .next{text-align:right}
+  .cs-next small{display:block;font-size:12px;color:#888;font-weight:600}
+  .cs-next b{display:block;margin-top:4px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  .proto-go{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:#111;color:#fff;text-decoration:none;transition:background .2s}
+  .proto-go:hover{background:#2b2b2b}
+  .proto-go b{display:block;font-size:17px;font-weight:700}
+  .proto-go small{display:block;margin-top:4px;font-size:13px;color:#bdbdbd;word-break:keep-all}
+  .proto-go i{flex:none;font-style:normal;font-size:14px;font-weight:600;padding:10px 16px;border:1px solid #fff}
+  .proto-go:hover i{background:#fff;color:#111}
+  /* flip book */
+  .bk{position:relative;outline:none}
+  .bk-stage{position:relative;aspect-ratio:1.39;perspective:2600px;background:#f3f1f4;box-shadow:0 18px 40px rgba(0,0,0,.12);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  .bk-pg,.bk-face{position:absolute;top:0;width:50%;height:100%;background-size:200% 100%;background-repeat:no-repeat;background-color:#f6f3f5}
+  .bk-l{left:0;background-position:0 0}
+  .bk-r{left:50%;background-position:100% 0}
+  .bk-leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%;z-index:3;display:none}
+  .bk-leaf.back{left:0;transform-origin:100% 50%}
+  .bk-leaf.go{transition:transform .85s cubic-bezier(.45,.05,.25,1)}
+  .bk-face{left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .bk-face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .85s}
+  .bk-front::after{background:linear-gradient(to left,rgba(0,0,0,0) 40%,rgba(0,0,0,.28))}
+  .bk-back{transform:rotateY(180deg)}
+  .bk-back::after{background:linear-gradient(to right,rgba(0,0,0,0) 40%,rgba(0,0,0,.28))}
+  .bk-leaf.go .bk-face::after{opacity:1}
+  .bk-spine{position:absolute;left:50%;top:0;bottom:0;width:6%;transform:translateX(-50%);background:linear-gradient(to right,rgba(0,0,0,0),rgba(0,0,0,.10) 45%,rgba(0,0,0,.14) 50%,rgba(0,0,0,.10) 55%,rgba(0,0,0,0));pointer-events:none;z-index:4}
+  .bk-ui{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:34px}
+  .bk-ui button svg{display:block;flex:none}.bk-ui button{box-sizing:border-box;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #d6d6d6;background:#fff;color:var(--ink);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,opacity .2s}
+  .bk-ui button:hover:not(:disabled){border-color:var(--ink)}
+  .bk-ui button:disabled{opacity:.35;cursor:default}
+  .bk-n{min-width:64px;text-align:center;font-size:17px;font-weight:600;color:#777;font-variant-numeric:tabular-nums}
+  @media (prefers-reduced-motion:reduce){.bk-leaf.go{transition:none}}
+  .bk.guide{margin-top:40px}
+  .bk.guide .bk-stage{background:none;box-shadow:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.14))}
+  .bk.guide .bk-pg,.bk.guide .bk-face{background-color:transparent}
+  /* dark project theme (OOPS POPS) */
+  .case.dark{background:#0a0a0a;color:#fff}
+  .case.dark .back,.case.dark .meta dt,.case.dark .cs-no,.case.dark .cs-next small{color:#8c8c8c}
+  .case.dark .back:hover{color:#fff}
+  .case.dark .lead{color:#d6d6d6}
+  .case.dark .cs-txt p{color:#bdbdbd}
+  .case.dark .meta{border-top-color:#2a2a2a}
+  .case.dark .fig,.case.dark .fig.soft{background:#151515}
+  .case.dark .cs-hero img{max-height:none;object-fit:contain;background:#0a0a0a}
+  .case.dark .cs-next a{border-color:#2a2a2a;color:#fff}
+  .case.dark .cs-next a:hover{background:#151515;border-color:#444}
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:80;background:rgba(12,12,12,.97);display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff;animation:lbIn .25s ease}
+  @keyframes lbIn{from{opacity:0}to{opacity:1}}
+  .lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px}
+  .lb-count{font-size:14px;font-weight:600;letter-spacing:.06em;color:#bbb}
+  .lb-cap{flex:1;text-align:center;font-size:15px;color:#eee;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lb-stage{position:relative;display:grid;place-items:center;padding:0 96px;min-height:0;touch-action:pan-y}
+  .lb-stage img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.45);transition:opacity .22s ease,transform .22s ease}
+  .lb-stage img.out{opacity:0;transform:scale(.98)}
+  .lb-stage img{cursor:zoom-in}
+  .lb-stage img.zoom{transform:scale(2.4);cursor:zoom-out;transition:transform .3s ease}
+  .lb-stage{overflow:hidden}
+  .lb-stage img.cut{background:#fff}
+  .lb-stage img.trans{box-shadow:none;background:none}
+  .lb-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:12px;color:#888;pointer-events:none}
+  .lb button{width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer;transition:background .2s}
+  .lb button:hover{background:rgba(255,255,255,.22)}
+  .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);z-index:1}
+  .lb-prev{left:28px}.lb-next{right:28px}
+  .lb-thumbs{display:flex;gap:8px;overflow-x:auto;padding:14px 28px 18px;scrollbar-width:thin;justify-content:safe center}
+  .lb-thumbs button{flex:none;width:76px;height:54px;border-radius:4px;padding:0;overflow:hidden;opacity:.45;border:2px solid transparent;background:#222}
+  .lb-thumbs button.on{opacity:1;border-color:#fff}
+  .lb-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+  @media (max-width:600px){.lb-prev,.lb-next{display:none}.lb-thumbs button{width:58px;height:42px}}
+
+
+  /* live READY GO! app prototype (own page in an iframe, scaled) */
+  .dc-wrap{display:flex;flex-direction:column;align-items:center;background:transparent}
+  .dc-phone{--k:.6446;width:calc(390px*var(--k) + 16px);height:calc(844px*var(--k) + 16px);border-radius:44px;background:#111;padding:8px;box-sizing:border-box;box-shadow:0 26px 50px rgba(0,0,0,.18)}
+  .dc-scale{width:calc(390px*var(--k));height:calc(844px*var(--k));border-radius:36px;overflow:hidden;position:relative;background:#fff}
+  .dc-scale iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform:scale(var(--k));transform-origin:0 0;background:#fff}
+  .dc-hint{margin-top:12px;font-size:15px;color:#777;text-align:center;width:100%}
+
 </style>
 </head>
 <body>
-<main>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#p01"><img src="face.jpg" alt="" width="34" height="34">WOO DAIN</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#p02" data-k="about">About</a></li>
+      <li class="has-sub"><a href="#works" data-k="works">Projects</a>
+        <ul class="sub">
+          <li><a href="#ready-go"><small>01</small>READY GO!</a></li>
+          <li><a href="#sleepy-club"><small>02</small>zzz sleepy club</a></li>
+          <li><a href="#oops-pops"><small>03</small>OOPS POPS</a></li>
+        </ul></li>
+      <li><a href="#contact" data-k="contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<main id="home">
 <section class="page" id="p01" style="background:rgb(175, 95, 127) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDX0PTNEbwp/aOo28ZVXkSaZnbep/gCAcE896wZ/DmqW9kLx7bEB2nJYblDdCw6jNW9Ie91LQbrQbKxe5keVbgOrgCMDA71JqfiC6iiudPn0+GC9YJFdTgks4TGB6DoOlWuVrU+qTxlPETjSabcndN7R0s7X03f3LQpSeGtShvI7WdIoXkkMatJIApIGT+HvU3ifQ7PQIQ6ajDLIiqJYA2XDY+Y/TPSqeraq+r6q99MpAYjEZbO0DHA9qZ4u1Sw1S1eW0002kjPulcyly+SPyo9yzsXVlmEOSpN7RbaSVr72ev5fI5Se8nuGLFiq54VTgClt72e3YHcWTurHg11HhLQrTWfIM9nHJBtZZwkrK6sOjn5uhBIGBj9aj8W6La6M06xWkcURKpbhpGZ+eWcfMeOAOQOSfSsrq9j5722IUvbc7v3NuzW1tPCFzdCe4Wa5uEh+VAACoLYznlemata3oT5k1Oa6eW4E8Sz7oNiOXx9w/xCuWM8phFuZGMKsXCZ4BPU4qWTUL2WKOGS6meOA5jRnJCfQVopxtZo+oll+I9r7WnO127+jtZbdkdDq2kfvtTSERxj+00hQeWBtDDI56ge1ZfirwtHZaQ1zb3MsxjnMDLJEY/nHJKjuOvNUpNSvbgOs11K4lYO+5s7mHAJ96S91O+v4QLu7lnESkIHbO3ihzi+hmsuxaioSmuXqu+iXby+W5u/D7TLqPRlvo7xTDM7Fo1PzKVOMdcc+mM+9Q/ETS7v+zUv5rtfLjlCrExO5i344OMdAPXmuu0vTLKxtoHtbdYTPaoZQmQrkKMEjpn361H4g02zvNP1C5uYFmlt7RvKLkkR/LnKjoD79aix8km37t9D/9k=) center/cover" aria-label="Cover">
   <img class="bg" src="page-01.jpg" alt="" decoding="async" width="4000" height="2250">
   <img class="wink" src="wink.webp" alt="" decoding="async">
@@ -75,82 +324,14 @@
   <p class="t" style="left:66.3731%;top:87.9744%;--s:23.0;color:#000000;font-weight:500">Adobe After Effect</p>
   <p class="t" style="left:66.3731%;top:91.3355%;--s:23.0;color:#000000;font-weight:500">Figma</p>
 </section>
-<section class="page" id="p03" style="background:rgb(193, 182, 163) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDtNXvbe11OZZAQqnJIHA46U176Jg0ARsvEWBxxjFY88Wqi/jmeUl2OG/dg4/D0ratY3/s2dZ2LyhXyzKBnjsfSuSyuzdMxrPe8SkuSNuc5q7EhMsZLEjcO/WoNMtP9HjaUlgVzjHyjjPHqe1XYodruIPlfehKkcccnI/hPP/66FTdridWN7FpMmVgUKgHgn+KraLxVK3gWGaZw7MZX3kMcheAMD24q+nSkkUW4rS1mTe6+aV4G/PA+lYGq3qRxvFHEsZdWVVXknIrQsGb7NdvuO5U4OelU/D1nb6hNNNdxiZwxALHt9K2lqQtDF0Sw1WGxQLGJRHgbuTyKux2V99tiuUsmPln5yOSV7/rXZRwRQjZFGqKOgUYrMv724jk2pKVGe1GysKybvY8+u9Vv7PUbnbJOIwx2M/p6e1SWXjW/RhG9utx+jfpVzxFGsjyMwyzpljnqc1z9kix38TIMHcKaSaDW5//Z) center/cover" aria-label="Project 01 — READY GO!">
-  <img class="bg" src="page-03.jpg" alt="" decoding="async" width="4000" height="2250">
-  <h2 class="t" style="left:4.5170%;top:8.6871%;--s:56.2;color:#000000;font-weight:500">PROJECT 01</h2>
-  <p class="t" style="left:4.5170%;top:78.6301%;--s:38.1;color:#000000;font-weight:400;letter-spacing:-0.0263em">READY GO!</p>
-  <p class="t" style="left:4.5170%;top:83.9281%;--s:32.0;color:#000000;font-weight:400;letter-spacing:-0.05em">외출 준비 시간을 ‘나를 정돈하는 시간’으로 바꿔주는</p>
-  <p class="t" style="left:4.5170%;top:88.7430%;--s:32.0;color:#000000;font-weight:400;letter-spacing:-0.0502em">외출 준비 큐레이터 브랜드.</p>
-</section>
-<section class="page" id="p04" style="background:rgb(226, 217, 204) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2Giq0lq73JlEzKNpAAPSqEujzvZLAtyww+4/PjP44/wA/WlFt3uNayS6dzYrCF5EIzJvVVUnjaWbjP+FaUFrNHc+Y8xcbQOT14rk9SS8WeW1t7cuTlgVjLFs5xjsPxrnmpz2Wuu5V4w3ZoNdw30wijD7Qx80Mmcnbke9WmVdj4UAsPQenH1rH0m3ews2udRfynXLzbn3Mp+6MBelWG1yyKK8BLdSwkXYVA745PNRzezg3U6HVKm237PVbf0zqHldHOIiyBSSQefoBUMuqWUNs9w1wmxCA2D0J6CrW1c7sDOMZ9qb5UQBAjTBOSNo6+tdkdNzi+0u3UoW+qPeT2jW8Oba4VyXbgjaaz31C6SR4Fikll3HcCcjHTgeldDsUsrFRuXgHHTNcJ4gvruO/uIY7iSNIwrKEbbzg+nWuetBye5snFvRD4vDupzQ+TcSpbQ4w3Qk/gOp+tX9L0PSNOi8+V/tQmx+9lIIbPIwAP6mtGD5kDHrsz+NZ3ny2wv4oHMaiWEgLxjeMtj0ya0k+bSS0FRUor2cHa7P/2Q==) center/cover" aria-label="Brand Story">
-  <img class="bg" src="page-04.jpg" alt="" decoding="async" width="4000" height="2250">
-  <h2 class="t" style="left:3.6783%;top:5.9674%;--s:46.7;color:#000000;font-weight:500">Brand Story</h2>
-  <p class="t" style="left:3.6783%;top:13.7927%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0468em">READY GO!는 지각을 방지하고 외출 준비 시간을 더욱 여유롭고 의미 있게 만들어주는 라이프스타일 브랜드입니다.</p>
-  <p class="t" style="left:3.6783%;top:19.3483%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0448em">외출 준비 과정에서 순차적으로 거치는 침실, 욕실, 스타일링룸, 현관에 각각 배치된 4개의 시계는 앱과 연동되어</p>
-  <p class="t" style="left:3.6783%;top:22.1260%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0458em">공간별 준비 단계와 행동에 맞는 음성 알림을 제공합니다. 단순히 시간을 알리는 기계적인 알람이 아닌, 상황에 맞는</p>
-  <p class="t" style="left:3.6783%;top:24.9038%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.05em">섬세한 멘트로 다음 행동을 부드럽게 이끌어 자연스러운 외출 준비를 돕습니다.</p>
-  <h2 class="t" style="left:3.6783%;top:52.1896%;--s:46.7;color:#000000;font-weight:500">graphic motif</h2>
-  <p class="t" style="left:3.6783%;top:60.7649%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0455em">외출 준비 과정에서 사용되는 일상적인 사물을 그래픽 모티프로 시각화하여, 각 공간의 특성과 준비</p>
-  <p class="t" style="left:3.6783%;top:63.5427%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0507em">행동을 직관적으로 표현했습니다.</p>
-  <svg class="clk" viewBox="-150 -150 300 300" aria-hidden="true" style="left:4.8500%;top:32.6667%"><g transform="rotate(92)"><rect x="-5.5" y="-104" width="11" height="112" rx="5.5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="92" to="452" dur="60s" repeatCount="indefinite"/></g><g transform="rotate(252)"><rect x="-5" y="-111" width="10" height="119" rx="5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="252" to="612" dur="30s" repeatCount="indefinite"/></g><circle r="21" fill="#141414"/><g transform="rotate(180)" fill="#141414" stroke="#141414"><line x1="0" y1="32" x2="0" y2="-84" stroke-width="4.5" stroke-linecap="round"/><path d="M0 -86 L4.5 -74 L0 -62 L-4.5 -74Z" stroke="none"/><circle r="7" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="180;186;192;198;204;210;216;222;228;234;240;246;252;258;264;270;276;282;288;294;300;306;312;318;324;330;336;342;348;354;360;366;372;378;384;390;396;402;408;414;420;426;432;438;444;450;456;462;468;474;480;486;492;498;504;510;516;522;528;534;540" calcMode="discrete" dur="12s" repeatCount="indefinite"/></g></svg>
-  <svg class="clk" viewBox="-150 -150 300 300" aria-hidden="true" style="left:16.0500%;top:32.7556%"><g transform="rotate(302)"><rect x="-5.5" y="-95" width="11" height="103" rx="5.5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="302" to="662" dur="60s" repeatCount="indefinite"/></g><g transform="rotate(69)"><rect x="-5" y="-118" width="10" height="126" rx="5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="69" to="429" dur="30s" repeatCount="indefinite"/></g><circle r="21" fill="#141414"/><g transform="rotate(180)" fill="#141414" stroke="#141414"><line x1="0" y1="32" x2="0" y2="-84" stroke-width="4.5" stroke-linecap="round"/><path d="M0 -86 L4.5 -74 L0 -62 L-4.5 -74Z" stroke="none"/><circle r="7" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="180;186;192;198;204;210;216;222;228;234;240;246;252;258;264;270;276;282;288;294;300;306;312;318;324;330;336;342;348;354;360;366;372;378;384;390;396;402;408;414;420;426;432;438;444;450;456;462;468;474;480;486;492;498;504;510;516;522;528;534;540" calcMode="discrete" dur="12s" repeatCount="indefinite"/></g></svg>
-  <svg class="clk" viewBox="-150 -150 300 300" aria-hidden="true" style="left:26.7250%;top:32.7556%"><g transform="rotate(158)"><rect x="-5.5" y="-98" width="11" height="106" rx="5.5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="158" to="518" dur="60s" repeatCount="indefinite"/></g><g transform="rotate(202)"><rect x="-5" y="-113" width="10" height="121" rx="5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="202" to="562" dur="30s" repeatCount="indefinite"/></g><circle r="21" fill="#141414"/><g transform="rotate(0)" fill="#d42a3c" stroke="#d42a3c"><line x1="0" y1="32" x2="0" y2="-84" stroke-width="4.5" stroke-linecap="round"/><path d="M0 -86 L4.5 -74 L0 -62 L-4.5 -74Z" stroke="none"/><circle r="7" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="0;6;12;18;24;30;36;42;48;54;60;66;72;78;84;90;96;102;108;114;120;126;132;138;144;150;156;162;168;174;180;186;192;198;204;210;216;222;228;234;240;246;252;258;264;270;276;282;288;294;300;306;312;318;324;330;336;342;348;354;360" calcMode="discrete" dur="12s" repeatCount="indefinite"/></g></svg>
-  <svg class="clk" viewBox="-150 -150 300 300" aria-hidden="true" style="left:37.4500%;top:32.6667%"><g transform="rotate(298)"><rect x="-5.5" y="-103" width="11" height="111" rx="5.5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="298" to="658" dur="60s" repeatCount="indefinite"/></g><g transform="rotate(66)"><rect x="-5" y="-121" width="10" height="129" rx="5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="66" to="426" dur="30s" repeatCount="indefinite"/></g><circle r="21" fill="#141414"/><g transform="rotate(180)" fill="#141414" stroke="#141414"><line x1="0" y1="32" x2="0" y2="-84" stroke-width="4.5" stroke-linecap="round"/><path d="M0 -86 L4.5 -74 L0 -62 L-4.5 -74Z" stroke="none"/><circle r="7" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="180;186;192;198;204;210;216;222;228;234;240;246;252;258;264;270;276;282;288;294;300;306;312;318;324;330;336;342;348;354;360;366;372;378;384;390;396;402;408;414;420;426;432;438;444;450;456;462;468;474;480;486;492;498;504;510;516;522;528;534;540" calcMode="discrete" dur="12s" repeatCount="indefinite"/></g></svg>
-</section>
-<section class="page" id="p05" style="background:rgb(238, 234, 222) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2BmVRljgUtQTpyHGSfu+wFZFxrjWt9BaRQN5TMyOZFO7g4+X1rNSbk0zWFKVT4Ta8+Lz/ACN483GdvepK59Eia8DETrCbYP8AN98Dpj61oW2piWZonQqA21CuST9fSnVqU6clFvVmFNTlzXWzJbvU7axEZuWZPNYqvy5yRU6TI7lVJyAD0rMtGtby0VpB52JWC+aoJB46de2Pxq1HuXUiGcFWQ7FC9MY/xqJVLSUF8ylGab59PIbe63YafKY7mYowxkBCevTpWbPd6fqmpWV3FdcWrEsrRtlvT8q25LG0nYyS20UjHgsyAmkTT7OIbY7WFATkgIBWlTmcf3e/ma0Zxgm5b+Xb/MkSVHQOpyGGQaq2lv5FzczFwRK+Vx2Hp+tXAiqAoUADgACjao7Cs3CbabtdEc1rpFSCIwwiOTbuZ2YAD8Sfx6/jTk8tr44f541Py+gOP8KslFbBKg46UYAPAFCpWe4OV9T/2Q==) center/cover" aria-label="Package Design">
-  <img class="bg" src="page-05.jpg" alt="" decoding="async" width="4000" height="2250">
-  <h2 class="t" style="left:4.8150%;top:5.8748%;--s:46.7;color:#000000;font-weight:500">Package Design</h2>
-  <p class="t" style="left:4.8150%;top:13.7094%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0424em">4개의 시계를 하나의 세트로 구성한 패키지를 제작했습니다. 패키지의 전체 전개 길이가 약 105cm에 달하는 대형 구조인 만큼,</p>
-  <p class="t" style="left:4.8150%;top:16.4871%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.05em">제작 및 조립의 효율성을 고려하여 분할 후 결합하는 방식으로 패키지 전개도를 설계했습니다.</p>
-</section>
-<section class="page" id="p06" style="background:rgb(219, 218, 213) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1tLy2lUtHcROoYoSrgjcOo+oqQyIE3lwFzjOeKxH1OK53W0UUjlHySV2gEdeB+P51LtlnnQrPGyBSVMzMSCOnAG3Hv1ptNbkxlGWxqmaJV3NIoX1JwKVXVvusD9KxYZoriIiUQgK2VLtuwwPYfTNWrISgJHvIRWJAPBYdOn6/jUNtdC1ZmjkUZHrWHqOvvZXUkC2m4RKGaRnwvJxVyPUgQGeMhTg7lBIApcw7FcXQsYGmmCqATuJOBnOD0yevt6U1RAtpcRTGRkVCHREyeuMAde4qyjst3MynBMYbj12rVcSvIFmZz5hj5YHB+8R29jRJpyUX6/cJJWu9iraJGxNt5E8UEqnaJGKP7nKnI6H860o4wl7EVAVSpGMY6Djv6fyqkCReMnUYB55PbvWwFBCggYRht9qUpO+oe79lWRxPijRLy91dyl0WaT97FbFkC/Jj5vmPQcHjoetLpni3Q59PlaTWofNtYwbgbsZwMHb/AHwT0xWH8ZVHnaZKMh/3ke4HB2lQSK8qgAECtjkcA+lUqUXqxub6H//Z) center/cover" aria-label="App &amp; Editorial Design">
-  <img class="bg" src="page-06.jpg" alt="" decoding="async" width="4000" height="2250">
-  <h2 class="t" style="left:4.7486%;top:6.5785%;--s:46.7;color:#000000;font-weight:500">App &amp; Editorial Design</h2>
-  <p class="t" style="left:4.7486%;top:15.6075%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0466em">앱을 통해 알람 시간과 음성 알림 멘트를 사용자의 외출 루틴에 맞게 설정할 수 있습니다. 가이드북에는 각 준비 단계별 음성 알림 시나리오와 활용 팁을 담아,</p>
-  <p class="t" style="left:4.7486%;top:18.3853%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0499em">사용자가 제품의 사용 방법을 쉽게 이해하고 자신의 일상에 적용할 수 있도록 구성했습니다.</p>
-</section>
-<section class="page" id="p07" style="background:rgb(229, 228, 229) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1+iiiqJKN7q1vZ5TPmS/3FPT6ntWV/wAJDJbyCa8lhiilbYiudvPt61JrEcsdyWtrMGSQHD9sj1xXNS6N/a155l2Nqgq/lMTlWHHB7D/ZGPUmsZSfNY3io8p3MF6JODgE8/WrQYGuXNwlnCAz7FjXClu/oBW1YTSTRhmUgEVrF3MmrF+iiimSNdFkXa1ZN7YEg7cBj0PatimSwxzoY5V3Ieo9amUblJ2OVtdBN1qAuzM8zICodv8AVJ/ur3Pv/wDqrqYIVgiVFyQoxk09VVVCqAAOAB2paaVhN3P/2Q==) center/cover" aria-label="Project 02 — zzz sleepy club">
-  <img class="bg" src="page-07.jpg" alt="" decoding="async" width="4000" height="2250">
-  <h2 class="t" style="left:4.5170%;top:8.6871%;--s:56.2;color:#000000;font-weight:500">PROJECT 02</h2>
-  <p class="t" style="left:4.5170%;top:78.6301%;--s:38.1;color:#000000;font-weight:400;letter-spacing:-0.023em">zzz sleepy club</p>
-  <p class="t" style="left:4.5170%;top:83.9281%;--s:32.0;color:#000000;font-weight:400;letter-spacing:-0.0392em">잠자는 것을 좋아하는 사람들이 모인</p>
-  <p class="t" style="left:4.5170%;top:88.7430%;--s:32.0;color:#000000;font-weight:400;letter-spacing:-0.0512em">가상의 동아리를 콘셉트로 제작한 비주얼 아트북.</p>
-</section>
-<section class="page" id="p08" style="background:rgb(232, 218, 222) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1Oe9t7e4gt5ZAslwxWJSD8xAyaesyvIYxncBkj29ap39rPcahp7okbQwyl5S3VflwpXn1PvV1EAOfKAfABfjJHpRdl2RB/aVvuZQwJU4YA9D6fWiDU7G5u5rOG6ie4gAMsSt8yZ9R+NYjafq39qTYiP2YAuj7lO5j/Dj26571oWmkIkxuirRzTxn7RjGHYqBnHOCMfSs4Sm73RtOFNLRlyLUbOe7ns4biOS4t8ebErfMmeRkVZBzWHoekT6bd3E86Ru7sQrIgBK56k55J4/Kt0ndjjGBiri5NJsymop2iUbnUxbahBZfZ3czKT5g6L6cd+h/LvTrm6e3sZrhSpaNNwD8KeO57D3q37U1oIpEMbxqyMMMpHBFOzJuhtrMJo4WYjdIisQvI5HY1x0Gt63c6pHapdhVeRgSYBhVGeAccnArtAirghQCowMDoBVdNE0yGUXMdnGsq5w4HIz1pxTW50Ua1OmnzRu3tpfuZkl3qtpHGGljuGNxsY7cfuzjB4HUD8K0rSSaRY3eQHOdwxj6VM9rBL/rIlbnPI7+tPWNIwFRQAOgFXfQ5ZpynzH//2Q==) center/cover" aria-label="Editorial Design">
-  <img class="bg" src="page-08.jpg" alt="" decoding="async" width="4000" height="2250">
-  <h2 class="t" style="left:4.2666%;top:7.5508%;--s:46.7;color:#000000;font-weight:500">Editorial Design</h2>
-  <p class="t" style="left:4.3186%;top:54.7001%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.04em">ZZZ SLEEPY CLUB은 잠을 좋아하는 사람들의 가상 동아리를 콘셉트로 기획한 비주얼 아트북입니다.</p>
-  <p class="t" style="left:4.3186%;top:57.4779%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0464em">빈티지, 갸루, Y2K라는 세 가지 스타일을 바탕으로 각기 다른 개성과 취향을 지닌 세 명의 캐릭터를 디자인했습니다. 파자마, 디저트, 다이어리 등 캐릭터의 취향을 드러내는 일상적인 오브제를 활용하고,</p>
-  <p class="t" style="left:4.3186%;top:60.2557%;--s:19.8;color:#000000;font-weight:400;letter-spacing:-0.0505em">최근의 패션 및 라이프스타일 트렌드를 비주얼에 반영했습니다. 캐릭터마다 차별화된 스타일링과 그래픽 연출을 통해 독자적인 세계관을 구축하고자 했습니다.</p>
-</section>
-<section class="page" id="p09" style="background:rgb(229, 218, 223) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1We4SBoQzIDLKEG5sZ4J496WWR0t5GUL5ijK7uAfSmXUio1uha3y8wwJmwSB12/7QqvNfTRG7T7MW8iHzFIU/OfTH+HpSbs9yia1uJniia4WMM/DeWcqDn19KwtO8SXV9qlzYlYkaB3GQucgPgd+pH61t2N0bpN7QeT82BGSu7GeG4NUt7pfTD7HHEgxifYvzknketKMlJXTNIrVpolmuL9xFJaPbmPkylsnI5+7jv9amsbqSd2SSSNiEDHYMYz0qjqF8bP7KSsISVwjhzghc8lcA5I9K1LZFUZGOR1AGK1urGU4STTew6cDBJiWTYpdQ4G0MMY+bt/n0qvDqKXE17DscNasqscht2QTwKvUwIgZiEUFvvEADP1qOXUdxsW0ruBK5AIU8Guea8vBexpczRwQys4Rgg6j1JrpAijoo/KmG2gJBMMZPuoppWNadSML3V7nO3txcGJJYhHJHEjN5jxgnAYjPoMjFbFjPFLOVgkZ1EQJ3DvmrZghYYaJCB6qKVI0T7iKv0GKu+ljJu7bP/9k=) center/cover" aria-label="zzz sleepy club — Pages">
-  <img class="bg" src="page-09.jpg" alt="" decoding="async" width="4000" height="2250">
-  
-</section>
-<section class="page" id="p10" style="background:rgb(228, 215, 217) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1hpERgGOOM0CSMjIYYHNVNSuVttuCplKsUQ/xY61zGla1qAvZUmkW9juZQ20cC2RjgbSB8w5HHsaTn71jVQbjzHVm9QruijaQevCj65NTRyeYm7AHsDmsiN0JIKI7Dglpd2e3QA+n86sWN+huvsbqFkK71KqQpzk9Dzmkpa6icdNC7eahb6ekbTlwHOBtQt0HPSq9hqyahdXMCoAICPm9c8j9MVJqOnjUbdYzK0RGfmUZ4IwR+VQ6To6aSs21/NaVgS5QA8DGPetAV7lLVkaPXbOXaHSWMx7SQMc84z9R+VEOirazRSQ20qrCSViWZVXkY57kd8E1P4njRtDnkK/PDh427qcgZH51JoM8txpaPM5dgSMn0rFaVGi3d00+wyOzu2k3HES5yAZOfyXjv61S1e3uNNlt9ThPmRW/Eqc5C8dM54roqzPEE0kGlOYm2lvlP0pzilFsUG3JIXVbq/8AscB07CNOOHYZ2nGQMVV0DUZbuYEJOysCJjIc7XB9enqOPatW2t4rvS7eK4QSI0Sbge/AqxDDFbxLFDGsca9FQYA/CtFqJzSjy2P/2Q==) center/cover;aspect-ratio:4000/2050" aria-label="zzz sleepy club — Mockup">
-  <img class="bg" src="page-10.jpg" alt="" decoding="async" width="4000" height="2050">
-  
-</section>
-<section class="page" id="p11" style="background:rgb(191, 191, 142) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD0JmIBPpVSy1EXW9ZbWWBlbnepx+eOPxqyVAByWx9a4mTUPE7ajJDNeQxF3LGBpVhKjG1QMnc0TA5BHzEqfu1wYlzTjySsNxk2rOx3bKSBswcdeCcj2x/+qs/Ute0vR4mN7MyyBSwjVSzEDPIA7cHnpxWN4Xv9Rlur61vmleK1CKZJiCTKxO4/3gvYBuffPFX9b0K21qEKQEuI33CUctsBGRj88HsTXM8Q6cG5vqlpr0K0W49degv9JkvdNjmcjIwUPyMOoJ6ZH5VLol+NR0tJDcCeRMq7bQpz7jtVDSPD/wDZM5ni1S4kU/MYHGIwxyASMndgHH4DriqdgssM1/Fa/wDH3Z3Duq9PNjY8r+fT60sFiXVlJKXNb+v60HBrVHUvyrAdcVjapoIvNQ+3rcQxusCR5lV2DEM2dy5AZSrMpzyM1tFRg/40bRj/AOvXoVaSqbiObsPCVnp+qwXltqKKkJYrbwxqoYHkA5J4Bz0H+Nb8NxHPDcwxtGzxv97PQjqPY1KACBn+deZ6jNLZ+JZhbyvF+/Y/KxHrWVTD89Nxk73KVnoz0NZyB5s1xCYufliKkn6CsCST7L45Dq2VulAb33L/AIgVv6fI89hBLI252QEnpk1XW0gF/NehP9IV9okycgBRjFRgsHGg3KL3JlFxdrn/2Q==) center/cover" aria-label="Project 03 — OOPS POPS">
-  <img class="bg" src="page-11.jpg" alt="" decoding="async" width="4000" height="2250">
-  <h2 class="t" style="left:4.5170%;top:8.5482%;--s:56.2;color:#0a0a0a;font-weight:500">PROJECT 03</h2>
-  <p class="t" style="left:4.5170%;top:77.8616%;--s:38.1;color:#0a0a0a;font-weight:400;letter-spacing:-0.0282em">OOPS POPS</p>
-  <p class="t" style="left:4.5170%;top:83.1596%;--s:32.0;color:#0a0a0a;font-weight:400;letter-spacing:-0.0401em">팝콘이 터지는 순간을 모티프로 제작한</p>
-  <p class="t" style="left:4.5170%;top:87.9744%;--s:32.0;color:#0a0a0a;font-weight:400;letter-spacing:-0.045em">2026 을지대학교 디자인과 졸업전시 메인 포스터.</p>
-</section>
-<section class="page" id="p12" style="background:rgb(74, 84, 42) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxmitK38OazdaW+pwadPJZxqWaZV+XA6n8Mc1HPoeqW1gt/NYzJbNjErLxz0P45qXKMbJvcVzS8OeD7rxJC0lve2lvtkKBZywJOAeMAjvXRf8ACl/EGOL7TiT0Akfn/wAdqT4eanqdhoMosbCGdPtTuzyD7zbFAUE8AjhsH73QV3Ona7rCa3Z2d3DuF2xwqwgKqAfM4KnAJb+HLYB65rgq1qsZSs1ZCSlq3sedSfCnUoLWG4udZ0iBJvu+ZOwP/oPPXtVfWPhlqmjaNc6pLqGnzRWyhnSGRixBIHHy46n1r0PUvCv9p/Zr60kUGeINL5xyobGFIA6g45+naovE9pqGnfDfVLS9uLe5VIkSIxLtCIrrjnqx6DnsK5/r7dSMVJb2asNtdGcD4a1a5sNBaCO8tPLlZ90NxEJOCMEYLDg/41Xlv7kaPJpXmCeIIUVmgQ5wSQQxk468HHTtXK0V60oRnbmWwNJ7nq/wzsbbU/BF9ZXM8KBtSR9ssm37oQnoc8jIz710reErGR42XXbeG4UqDLCQHO08H7+AxGQex5PevA6Kwnh3KV0x3Ppm0uLSLRbNYmgzsAdTMg3YGBwD6Vg+PriJ/A2qo8tuJDEuxEkUkjeuehrwSiuR5ZB1VVvqmnt2Jtqf/9k=) center/cover" aria-label="Poster Design">
-  <img class="bg" src="page-12.jpg" alt="" decoding="async" width="4000" height="2250">
-  <h2 class="t" style="left:4.2666%;top:7.6156%;--s:46.7;color:#ffffff;font-weight:500">Poster Design</h2>
-  <p class="t" style="left:4.2666%;top:15.9964%;--s:19.8;color:#ffffff;font-weight:400;letter-spacing:-0.0452em">같은 옥수수 알갱이에서 시작하지만 저마다 다른 형태로 터지는 팝콘의 특성을 각자의</p>
-  <p class="t" style="left:4.2666%;top:18.7742%;--s:19.8;color:#ffffff;font-weight:400;letter-spacing:-0.0449em">개성과 창작 방식에 빗대어 표현했습니다. 수많은 고민과 시행착오를 거쳐 자신만의</p>
-  <p class="t" style="left:4.2666%;top:21.5520%;--s:19.8;color:#ffffff;font-weight:400;letter-spacing:-0.0451em">결과물을 완성하는 과정을 팝콘이 역동적으로 터지는 모습으로 시각화했습니다.</p>
-  <p class="t" style="left:4.2666%;top:27.1075%;--s:19.8;color:#ffffff;font-weight:400;letter-spacing:-0.0443em">시선을 사로잡는 형광 그린을 배경으로 사용하고, 전시 콘셉트에 어우러지는</p>
-  <p class="t" style="left:4.2666%;top:29.8853%;--s:19.8;color:#ffffff;font-weight:400;letter-spacing:-0.051em">타이포그래피를 디자인하여 포스터의 생동감과 시각적 주목도를 높였습니다.</p>
-  <h2 class="t" style="left:4.2666%;top:43.8563%;--s:46.7;color:#ffffff;font-weight:500">Typography Design</h2>
-</section>
-<section class="page" id="p13" style="background:rgb(151, 167, 115) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCzceGorVIm05o4sZEskuGf6gngd+gzU2uwxajps0EfzSxIJUIXAJA7fUZFSWM51HSbTUTljgxz5OFBHB/x/GoppmhZXYf6ltp/hUr+HWvm54mrTr+90ZzObjOxf8JXDp4e0+MRKY+d7tJgjLnoMc8V2ywWiDHlhvc815onjDw5oUA0ua5cTwk5QRMQuTvHOORhq00+JWhXQWGHVo4OBkvbtub2BYYFerRliJV5qXwaNP8AQ6EdpbpJEsywqGbd8ueB070Wkl7G/lXkSgsxKurFhjrgcdveuX/tCDVBDcpcTGAo3ztlCcNjNVdOS4+zz/a70yTKzFAj/wAI+lbVK8I1VBvUTkk7HPeBb1pJ7zRnOUmj+0RZGQGUgNn8Cp/Crur6vo9kzKJBf3QARljPyjHYnp/M8VieHT/oOtdOLPI4/wB4VhABVCqAAOAB2qZ4SnUquchypx0kzs0S11HTLS6utK05/OLmSSaFX2gZ2/w7u3rWaum+Gp2dbnRLThcq0BeItx6A+vNWNEtLdtPhmaFGkIPzMMnqa19ioFCKFBXPAxVOMk9HZGsbW1RBoFpbWlu9tYxTpE0LMkLSu4jyV4G7pyTnFa0UU0c0xeORU2NyykDqKp25KltpIx6VIqCAFYsqrckbjzXPUwXtasarlsc86Sc+a5//2Q==) center/cover" aria-label="Visual Identity Applications">
-  <img class="bg" src="page-13.jpg" alt="" decoding="async" width="4000" height="2250">
-  <h2 class="t" style="left:2.7848%;top:91.9026%;--s:46.7;color:#ffffff;font-weight:500">Visual Identity Applications</h2>
+<section class="page works" id="works" aria-label="Projects">
+  <div class="works-head reveal"><h2>Projects</h2></div>
+  <div class="ring" id="ring" tabindex="0" aria-label="프로젝트 둘러보기. 좌우로 끌거나 방향키로 돌릴 수 있어요" data-meta='[{"t": "READY GO!", "d": "외출 준비 시간을 ‘나를 정돈하는 시간’으로 바꿔주는 외출 준비 큐레이터 브랜드.", "h": "#ready-go"}, {"t": "zzz sleepy club", "d": "잠자는 것을 좋아하는 사람들이 모인 가상의 동아리를 콘셉트로 제작한 비주얼 아트북.", "h": "#sleepy-club"}, {"t": "OOPS POPS", "d": "팝콘이 터지는 순간을 모티프로 제작한 2026 을지대학교 디자인과 졸업전시 메인 포스터.", "h": "#oops-pops"}]'>
+    <a class="rc" href="#ready-go" data-p="0" draggable="false" aria-label="READY GO!"><img src="p1-hero.jpg" alt="" decoding="async" draggable="false"></a><a class="rc" href="#sleepy-club" data-p="1" draggable="false" aria-label="zzz sleepy club"><img src="p2-mock1.jpg" alt="" decoding="async" draggable="false"></a><a class="rc" href="#oops-pops" data-p="2" draggable="false" aria-label="OOPS POPS"><img src="p3-hero.jpg" alt="" decoding="async" draggable="false"></a><a class="rc" href="#ready-go" data-p="0" draggable="false" aria-label="READY GO!"><img src="p1-hero.jpg" alt="" decoding="async" draggable="false"></a><a class="rc" href="#sleepy-club" data-p="1" draggable="false" aria-label="zzz sleepy club"><img src="p2-mock1.jpg" alt="" decoding="async" draggable="false"></a><a class="rc" href="#oops-pops" data-p="2" draggable="false" aria-label="OOPS POPS"><img src="p3-hero.jpg" alt="" decoding="async" draggable="false"></a><a class="rc" href="#ready-go" data-p="0" draggable="false" aria-label="READY GO!"><img src="p1-hero.jpg" alt="" decoding="async" draggable="false"></a><a class="rc" href="#sleepy-club" data-p="1" draggable="false" aria-label="zzz sleepy club"><img src="p2-mock1.jpg" alt="" decoding="async" draggable="false"></a><a class="rc" href="#oops-pops" data-p="2" draggable="false" aria-label="OOPS POPS"><img src="p3-hero.jpg" alt="" decoding="async" draggable="false"></a>
+  </div>
+  <div class="ring-label" id="ringLabel" aria-live="polite"></div>
+  <div class="ring-desc" id="ringDesc"></div>
+  <div class="chips" id="chips"><button class="on" data-c="-1">All</button><button data-c="0">READY GO!</button><button data-c="1">zzz sleepy club</button><button data-c="2">OOPS POPS</button></div>
 </section>
 <section class="page" id="p14" style="background:rgb(230, 27, 90) url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDFoooqT9NCiiigAooooAKKKKACiiigAooooA//2Q==) center/cover" aria-label="Thank you">
   <img class="bg" src="page-14.jpg" alt="" decoding="async" width="4000" height="2250">
@@ -166,5 +347,301 @@
   <h2 class="sr">thank you!</h2>
 </section>
 </main>
+<article class="case" id="view-ready-go" data-view="ready-go" hidden style="--accent:#9fd9d3">
+  <header class="cs-head wrap">
+    <a class="back" href="#works">← All Projects</a>
+    <h1>READY GO!</h1>
+    <p class="lead">외출 준비 시간을 ‘나를 정돈하는 시간’으로 바꿔주는 외출 준비 큐레이터 브랜드.</p>
+    <dl class="meta"><div><dt>Category</dt><dd>Brand Identity</dd></div><div><dt>Deliverables</dt><dd>Clock · Package · App · Guidebook</dd></div></dl>
+  </header>
+  <figure class="cs-hero" data-zoom><img data-src="p1-hero.jpg" alt="READY GO! 대표 이미지" width="2560" height="1440" style="aspect-ratio:2560/1440"></figure>
+  <div class="wrap">
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">01</span><h2>Brand Story</h2><p>READY GO!는 지각을 방지하고 외출 준비 시간을 더욱 여유롭고 의미 있게 만들어주는 라이프스타일 브랜드입니다.</p><p>외출 준비 과정에서 순차적으로 거치는 침실, 욕실, 스타일링룸, 현관에 각각 배치된 4개의 시계는 앱과 연동되어 공간별 준비 단계와 행동에 맞는 음성 알림을 제공합니다. 단순히 시간을 알리는 기계적인 알람이 아닌, 상황에 맞는 섬세한 멘트로 다음 행동을 부드럽게 이끌어 자연스러운 외출 준비를 돕습니다.</p></div>
+      <div class="cs-media"><figure class="fig clocks cut" data-zoom><img data-src="p1-clocks.webp" alt="침실·욕실·스타일링룸·현관용 시계 4종" width="1750" height="459" style="aspect-ratio:1750/459" decoding="async"><svg class="hands" viewBox="-150 -150 300 300" aria-hidden="true" style="left:3.943%;top:15.033%;width:17.143%;height:65.359%"><g transform="rotate(92)"><rect x="-5.5" y="-104" width="11" height="112" rx="5.5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="92" to="452" dur="60s" repeatCount="indefinite"/></g><g transform="rotate(252)"><rect x="-5" y="-111" width="10" height="119" rx="5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="252" to="612" dur="30s" repeatCount="indefinite"/></g><circle r="21" fill="#141414"/><g transform="rotate(180)" fill="#141414" stroke="#141414"><line x1="0" y1="32" x2="0" y2="-84" stroke-width="4.5" stroke-linecap="round"/><path d="M0 -86 L4.5 -74 L0 -62 L-4.5 -74Z" stroke="none"/><circle r="7" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="180;186;192;198;204;210;216;222;228;234;240;246;252;258;264;270;276;282;288;294;300;306;312;318;324;330;336;342;348;354;360;366;372;378;384;390;396;402;408;414;420;426;432;438;444;450;456;462;468;474;480;486;492;498;504;510;516;522;528;534;540" calcMode="discrete" dur="12s" repeatCount="indefinite"/></g></svg><svg class="hands" viewBox="-150 -150 300 300" aria-hidden="true" style="left:29.543%;top:15.468%;width:17.143%;height:65.359%"><g transform="rotate(302)"><rect x="-5.5" y="-95" width="11" height="103" rx="5.5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="302" to="662" dur="60s" repeatCount="indefinite"/></g><g transform="rotate(69)"><rect x="-5" y="-118" width="10" height="126" rx="5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="69" to="429" dur="30s" repeatCount="indefinite"/></g><circle r="21" fill="#141414"/><g transform="rotate(180)" fill="#141414" stroke="#141414"><line x1="0" y1="32" x2="0" y2="-84" stroke-width="4.5" stroke-linecap="round"/><path d="M0 -86 L4.5 -74 L0 -62 L-4.5 -74Z" stroke="none"/><circle r="7" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="180;186;192;198;204;210;216;222;228;234;240;246;252;258;264;270;276;282;288;294;300;306;312;318;324;330;336;342;348;354;360;366;372;378;384;390;396;402;408;414;420;426;432;438;444;450;456;462;468;474;480;486;492;498;504;510;516;522;528;534;540" calcMode="discrete" dur="12s" repeatCount="indefinite"/></g></svg><svg class="hands" viewBox="-150 -150 300 300" aria-hidden="true" style="left:53.943%;top:15.468%;width:17.143%;height:65.359%"><g transform="rotate(158)"><rect x="-5.5" y="-98" width="11" height="106" rx="5.5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="158" to="518" dur="60s" repeatCount="indefinite"/></g><g transform="rotate(202)"><rect x="-5" y="-113" width="10" height="121" rx="5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="202" to="562" dur="30s" repeatCount="indefinite"/></g><circle r="21" fill="#141414"/><g transform="rotate(0)" fill="#d42a3c" stroke="#d42a3c"><line x1="0" y1="32" x2="0" y2="-84" stroke-width="4.5" stroke-linecap="round"/><path d="M0 -86 L4.5 -74 L0 -62 L-4.5 -74Z" stroke="none"/><circle r="7" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="0;6;12;18;24;30;36;42;48;54;60;66;72;78;84;90;96;102;108;114;120;126;132;138;144;150;156;162;168;174;180;186;192;198;204;210;216;222;228;234;240;246;252;258;264;270;276;282;288;294;300;306;312;318;324;330;336;342;348;354;360" calcMode="discrete" dur="12s" repeatCount="indefinite"/></g></svg><svg class="hands" viewBox="-150 -150 300 300" aria-hidden="true" style="left:78.457%;top:15.033%;width:17.143%;height:65.359%"><g transform="rotate(298)"><rect x="-5.5" y="-103" width="11" height="111" rx="5.5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="298" to="658" dur="60s" repeatCount="indefinite"/></g><g transform="rotate(66)"><rect x="-5" y="-121" width="10" height="129" rx="5" fill="#141414"/><animateTransform attributeName="transform" type="rotate" from="66" to="426" dur="30s" repeatCount="indefinite"/></g><circle r="21" fill="#141414"/><g transform="rotate(180)" fill="#141414" stroke="#141414"><line x1="0" y1="32" x2="0" y2="-84" stroke-width="4.5" stroke-linecap="round"/><path d="M0 -86 L4.5 -74 L0 -62 L-4.5 -74Z" stroke="none"/><circle r="7" stroke="none"/><animateTransform attributeName="transform" type="rotate" values="180;186;192;198;204;210;216;222;228;234;240;246;252;258;264;270;276;282;288;294;300;306;312;318;324;330;336;342;348;354;360;366;372;378;384;390;396;402;408;414;420;426;432;438;444;450;456;462;468;474;480;486;492;498;504;510;516;522;528;534;540" calcMode="discrete" dur="12s" repeatCount="indefinite"/></g></svg></figure><figure class="fig " data-zoom><img data-src="p1-mockup.jpg" alt="READY GO! 4-STEP 패키지와 에코백, 앱 목업" width="1973" height="2244" style="aspect-ratio:1973/2244" decoding="async"></figure></div>
+    </section>
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">02</span><h2>Graphic Motif</h2><p>외출 준비 과정에서 사용되는 일상적인 사물을 그래픽 모티프로 시각화하여, 각 공간의 특성과 준비 행동을 직관적으로 표현했습니다.</p></div>
+      <div class="cs-media"><div class="motifs"><figure class="fig cut motif" data-zoom style="left:1.143%;top:0.0%;width:20.057%;height:96.125%"><img data-src="p1-motif-lamp.webp" alt="침실 모티프: 스탠드" width="351" height="521" style="aspect-ratio:351/521" decoding="async"></figure><figure class="fig cut motif" data-zoom style="left:22.0%;top:11.624%;width:29.371%;height:88.376%"><img data-src="p1-motif-bath.webp" alt="욕실 모티프: 욕조" width="514" height="479" style="aspect-ratio:514/479" decoding="async"></figure><figure class="fig cut motif" data-zoom style="left:51.829%;top:20.111%;width:34.4%;height:65.683%"><img data-src="p1-motif-iron.webp" alt="스타일링룸 모티프: 다리미" width="602" height="356" style="aspect-ratio:602/356" decoding="async"></figure><figure class="fig cut motif" data-zoom style="left:83.486%;top:0.0%;width:16.514%;height:100.0%"><img data-src="p1-motif-key.webp" alt="현관 모티프: 열쇠" width="289" height="542" style="aspect-ratio:289/542" decoding="async"></figure></div></div>
+    </section>
+<section class="cs-sec wide">
+      <div class="cs-txt"><span class="cs-no">03</span><h2>Package Design</h2><p>4개의 시계를 하나의 세트로 구성한 패키지를 제작했습니다. 패키지의 전체 전개 길이가 약 105cm에 달하는 대형 구조인 만큼, 제작 및 조립의 효율성을 고려하여 분할 후 결합하는 방식으로 패키지 전개도를 설계했습니다.</p></div>
+      <div class="cs-media"><figure class="fig cut" data-zoom><img data-src="p1-package.webp" alt="STEP BED·BATH·VANITY·ENTRY 패키지 전개도" width="2560" height="1245" style="aspect-ratio:2560/1245" decoding="async"></figure></div>
+    </section>
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">04</span><h2>App Design</h2><p>앱을 통해 알람 시간과 음성 알림 멘트를 사용자의 외출 루틴에 맞게 설정할 수 있습니다.</p></div>
+      <div class="cs-media"><div class="app-row"><div class="dc-wrap">
+  <div class="dc-phone"><div class="dc-scale"><iframe src="app.html" title="READY GO! 앱 프로토타입" loading="lazy"></iframe></div></div>
+  <p class="dc-hint">화면을 직접 눌러 보세요</p>
+</div><figure class="fig " data-zoom><img data-src="p1-app.jpg" alt="READY GO! 앱 화면" width="2400" height="1604" style="aspect-ratio:2400/1604" decoding="async"></figure></div></div>
+    </section>
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">05</span><h2>Editorial Design</h2><p>가이드북에는 각 준비 단계별 음성 알림 시나리오와 활용 팁을 담아, 사용자가 제품의 사용 방법을 쉽게 이해하고 자신의 일상에 적용할 수 있도록 구성했습니다.</p></div>
+      <div class="cs-media"><figure class="fig " data-zoom><img data-src="p1-guide.jpg" alt="STEP 4 ENTRY 가이드북 펼침면" width="1483" height="1674" style="aspect-ratio:1483/1674" decoding="async"></figure><div class="bk guide" data-srcs="p1-guide01.webp,p1-guide02.webp,p1-guide03.webp,p1-guide04.webp,p1-guide05.webp,p1-guide06.webp,p1-guide07.webp,p1-guide08.webp,p1-guide09.webp,p1-guide10.webp,p1-guide11.webp,p1-guide12.webp,p1-guide13.webp" tabindex="0" aria-label="READY GO! 가이드북 — 페이지를 눌러 넘겨 보세요"><div class="bk-stage" style="aspect-ratio:596/420"><div class="bk-pg bk-l"></div><div class="bk-pg bk-r"></div><div class="bk-leaf"><div class="bk-face bk-front"></div><div class="bk-face bk-back"></div></div><div class="bk-spine"></div></div><div class="bk-ui"><button class="bk-prev" aria-label="이전 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="bk-n">1 / 13</span><button class="bk-next" aria-label="다음 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+    </section>
+  </div>
+  <nav class="cs-next wrap" aria-label="다른 프로젝트">
+    <a class="prev" href="#oops-pops"><small>← Previous</small><b>OOPS POPS</b></a>
+    <a class="next" href="#sleepy-club"><small>Next Project →</small><b>zzz sleepy club</b></a>
+  </nav>
+</article>
+<article class="case" id="view-sleepy-club" data-view="sleepy-club" hidden style="--accent:#f2a7c3">
+  <header class="cs-head wrap">
+    <a class="back" href="#works">← All Projects</a>
+    <h1>zzz sleepy club</h1>
+    <p class="lead">잠자는 것을 좋아하는 사람들이 모인 가상의 동아리를 콘셉트로 제작한 비주얼 아트북.</p>
+    <dl class="meta"><div><dt>Category</dt><dd>Editorial Design</dd></div><div><dt>Deliverables</dt><dd>Art Book · Character</dd></div></dl>
+  </header>
+  <figure class="cs-hero" data-zoom><img data-src="p2-hero.jpg" alt="zzz sleepy club 대표 이미지" width="2400" height="1683" style="aspect-ratio:2400/1683"></figure>
+  <div class="wrap">
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">01</span><h2>Editorial Design</h2><p>ZZZ SLEEPY CLUB은 잠을 좋아하는 사람들의 가상 동아리를 콘셉트로 기획한 비주얼 아트북입니다.</p><p>빈티지, 갸루, Y2K라는 세 가지 스타일을 바탕으로 각기 다른 개성과 취향을 지닌 세 명의 캐릭터를 디자인했습니다. 파자마, 디저트, 다이어리 등 캐릭터의 취향을 드러내는 일상적인 오브제를 활용하고, 최근의 패션 및 라이프스타일 트렌드를 비주얼에 반영했습니다.</p><p>캐릭터마다 차별화된 스타일링과 그래픽 연출을 통해 독자적인 세계관을 구축하고자 했습니다.</p></div>
+      <div class="cs-media"><div class="bk " data-srcs="p2-story1.jpg,p2-story2.jpg,p2-story3.jpg,p2-profile1.jpg,p2-profile2.jpg,p2-profile3.jpg,p2-profile4.jpg" tabindex="0" aria-label="Editorial Design — 페이지를 눌러 넘겨 보세요"><div class="bk-stage"><div class="bk-pg bk-l"></div><div class="bk-pg bk-r"></div><div class="bk-leaf"><div class="bk-face bk-front"></div><div class="bk-face bk-back"></div></div><div class="bk-spine"></div></div><div class="bk-ui"><button class="bk-prev" aria-label="이전 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="bk-n">1 / 7</span><button class="bk-next" aria-label="다음 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+    </section>
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">02</span><h2>Pajama Check</h2><p>세 캐릭터의 잠자리와 파자마 취향을 보여주는 챕터.</p></div>
+      <div class="cs-media"><div class="bk " data-srcs="p2-spread11.jpg,p2-spread12.jpg,p2-spread13.jpg,p2-spread14.jpg" tabindex="0" aria-label="PAJAMA CHECK — 페이지를 눌러 넘겨 보세요"><div class="bk-stage"><div class="bk-pg bk-l"></div><div class="bk-pg bk-r"></div><div class="bk-leaf"><div class="bk-face bk-front"></div><div class="bk-face bk-back"></div></div><div class="bk-spine"></div></div><div class="bk-ui"><button class="bk-prev" aria-label="이전 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="bk-n">1 / 4</span><button class="bk-next" aria-label="다음 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+    </section>
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">03</span><h2>Dessert Time</h2><p>캐릭터별로 좋아하는 디저트를 그래픽으로 연출한 챕터.</p></div>
+      <div class="cs-media"><div class="bk " data-srcs="p2-spread21.jpg,p2-spread22.jpg,p2-spread23.jpg,p2-spread24.jpg" tabindex="0" aria-label="Dessert Time — 페이지를 눌러 넘겨 보세요"><div class="bk-stage"><div class="bk-pg bk-l"></div><div class="bk-pg bk-r"></div><div class="bk-leaf"><div class="bk-face bk-front"></div><div class="bk-face bk-back"></div></div><div class="bk-spine"></div></div><div class="bk-ui"><button class="bk-prev" aria-label="이전 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="bk-n">1 / 4</span><button class="bk-next" aria-label="다음 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+    </section>
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">04</span><h2>Secret Diary</h2><p>각자의 취향이 담긴 다이어리 속지로 구성한 챕터.</p></div>
+      <div class="cs-media"><div class="bk " data-srcs="p2-spread31.jpg,p2-spread32.jpg,p2-spread33.jpg,p2-spread34.jpg" tabindex="0" aria-label="SECRET DIARY — 페이지를 눌러 넘겨 보세요"><div class="bk-stage"><div class="bk-pg bk-l"></div><div class="bk-pg bk-r"></div><div class="bk-leaf"><div class="bk-face bk-front"></div><div class="bk-face bk-back"></div></div><div class="bk-spine"></div></div><div class="bk-ui"><button class="bk-prev" aria-label="이전 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="bk-n">1 / 4</span><button class="bk-next" aria-label="다음 페이지"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+    </section>
+<div class="cs-full"><figure class="fig " data-zoom><img data-src="p2-overview.jpg" alt="zzz sleepy club 펼침면 전체 모음" width="2560" height="1440" style="aspect-ratio:2560/1440" decoding="async"></figure></div>
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">05</span><h2>Mockup</h2><p>완성된 아트북의 실물 목업.</p></div>
+      <div class="cs-media"><div class="g2 r-7-3"><figure class="fig " data-zoom><img data-src="p2-mock1.jpg" alt="This is ME 펼침면을 든 아트북 목업" width="2000" height="1500" style="aspect-ratio:2000/1500" decoding="async"></figure><figure class="fig " data-zoom><img data-src="p2-mock2.jpg" alt="아트북 펼침 목업" width="1263" height="2050" style="aspect-ratio:1263/2050" decoding="async"></figure></div></div>
+    </section>
+  </div>
+  <nav class="cs-next wrap" aria-label="다른 프로젝트">
+    <a class="prev" href="#ready-go"><small>← Previous</small><b>READY GO!</b></a>
+    <a class="next" href="#oops-pops"><small>Next Project →</small><b>OOPS POPS</b></a>
+  </nav>
+</article>
+<article class="case dark" id="view-oops-pops" data-view="oops-pops" hidden style="--accent:#b5f000">
+  <header class="cs-head wrap">
+    <a class="back" href="#works">← All Projects</a>
+    <h1>OOPS POPS</h1>
+    <p class="lead">팝콘이 터지는 순간을 모티프로 제작한 2026 을지대학교 디자인과 졸업전시 메인 포스터.</p>
+    <dl class="meta"><div><dt>Category</dt><dd>Poster · Visual Identity</dd></div></dl>
+  </header>
+  <figure class="cs-hero" data-zoom><img data-src="p3-hero.jpg" alt="OOPS POPS 대표 이미지" width="2560" height="1440" style="aspect-ratio:2560/1440"></figure>
+  <div class="wrap">
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">01</span><h2>Poster Design</h2><p>같은 옥수수 알갱이에서 시작하지만 저마다 다른 형태로 터지는 팝콘의 특성을 각자의 개성과 창작 방식에 빗대어 표현했습니다. 수많은 고민과 시행착오를 거쳐 자신만의 결과물을 완성하는 과정을 팝콘이 역동적으로 터지는 모습으로 시각화했습니다.</p><p>시선을 사로잡는 형광 그린을 배경으로 사용하고, 전시 콘셉트에 어우러지는 타이포그래피를 디자인하여 포스터의 생동감과 시각적 주목도를 높였습니다.</p></div>
+      <div class="cs-media"><div class="pair"><figure class="fig " data-zoom><img data-src="p3-poster-a.jpg" alt="OOPS POPS 메인 포스터 A" width="1121" height="1561" style="aspect-ratio:1121/1561" decoding="async"></figure><figure class="fig " data-zoom><img data-src="p3-poster-b.jpg" alt="OOPS POPS 메인 포스터 B" width="1104" height="1561" style="aspect-ratio:1104/1561" decoding="async"></figure></div></div>
+    </section>
+<section class="cs-sec">
+      <div class="cs-txt"><span class="cs-no">02</span><h2>Typography Design</h2><p>전시 콘셉트에 맞춰 디자인한 OOPS POPS! 로고타입과 전시 정보 타이포그래피.</p></div>
+      <div class="cs-media"><div class="pair2"><figure class="fig dark" data-zoom><img data-src="p3-logo-white.jpg" alt="OOPS POPS! 로고타입 (화이트)" width="574" height="463" style="aspect-ratio:574/463" decoding="async"></figure><figure class="fig dark" data-zoom><img data-src="p3-logo-green.jpg" alt="OOPS POPS! 로고타입 (그린)" width="573" height="463" style="aspect-ratio:573/463" decoding="async"></figure></div><figure class="fig dark" data-zoom><img data-src="p3-type-info.jpg" alt="전시 정보 타이포그래피" width="1216" height="350" style="aspect-ratio:1216/350" decoding="async"></figure></div>
+    </section>
+<section class="cs-sec wide">
+      <div class="cs-txt"><span class="cs-no">03</span><h2>Visual Identity Applications</h2><p>포스터의 그래픽을 캘린더, 리플렛, 전시 공간, 입장 팔찌 등 다양한 매체로 확장했습니다.</p></div>
+      <div class="cs-media"><div class="jrow"><figure class="fig " data-zoom style="flex:0.6631 1 0"><img data-src="p3-calendar.jpg" alt="2027 OOPS POPS 캘린더" width="1488" height="2244" style="aspect-ratio:1488/2244" decoding="async"></figure><figure class="fig " data-zoom style="flex:1.2727 1 0"><img data-src="p3-leaflet.jpg" alt="전시 리플렛" width="1456" height="1144" style="aspect-ratio:1456/1144" decoding="async"></figure></div><div class="jrow"><figure class="fig " data-zoom style="flex:1.3309 1 0"><img data-src="p3-space.jpg" alt="전시 공간 그래픽" width="1456" height="1094" style="aspect-ratio:1456/1094" decoding="async"></figure><figure class="fig " data-zoom style="flex:1.5022 1 0"><img data-src="p3-band.jpg" alt="입장 팔찌" width="1038" height="691" style="aspect-ratio:1038/691" decoding="async"></figure></div></div>
+    </section>
+  </div>
+  <nav class="cs-next wrap" aria-label="다른 프로젝트">
+    <a class="prev" href="#sleepy-club"><small>← Previous</small><b>zzz sleepy club</b></a>
+    <a class="next" href="#ready-go"><small>Next Project →</small><b>READY GO!</b></a>
+  </nav>
+</article>
+<footer class="foot" id="contact">
+  <div class="foot-in">
+    <div class="foot-name">WOO DAIN PORTFOLIO</div>
+    <div class="links">
+      <a href="mailto:dain780@naver.com"><span>Email</span>dain780@naver.com</a>
+      <a href="https://www.instagram.com/kindofwoo/" target="_blank" rel="noopener"><span>Instagram</span>@kindofwoo</a>
+    </div>
+  </div>
+</footer>
+<button class="top" id="top" aria-label="맨 위로">↑</button>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="이미지 갤러리"><div class="lb-top"><span class="lb-count"></span><span class="lb-cap"></span><button class="lb-close" aria-label="닫기">×</button></div><div class="lb-stage"><button class="lb-prev" aria-label="이전 이미지">←</button><img alt=""><button class="lb-next" aria-label="다음 이미지">→</button><span class="lb-hint">이미지를 누르면 확대돼요</span></div><div class="lb-thumbs"></div></div>
+<script>
+{
+  const nav=document.getElementById('nav'), burger=document.getElementById('burger'), top=document.getElementById('top');
+  const links=[...document.querySelectorAll('.menu > li > a')], prog=document.getElementById('prog');
+  burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false');a.blur()}));
+  top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+  const onScroll=()=>{
+    const y=scrollY;
+    top.classList.toggle('show',y>innerHeight*.8);
+    nav.classList.toggle('scrolled',y>8);
+    const max=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+  };
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('hashchange',()=>setTimeout(onScroll,50)); onScroll();
+  const key=id=>id==='p02'?'about':id==='contact'?'contact':id==='works'?'works':'';
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){const k=key(e.target.id);links.forEach(a=>a.classList.toggle('on',a.dataset.k===k))}});
+  },{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('#home section, #contact').forEach(s=>io.observe(s));
+  /* project ring */
+  const ring=document.getElementById('ring');
+  if(ring){
+    const cards=[...ring.querySelectorAll('.rc')], N=cards.length, step=360/N;
+    const meta=JSON.parse(ring.dataset.meta), lab=document.getElementById('ringLabel'), desc=document.getElementById('ringDesc');
+    const chips=[...document.querySelectorAll('#chips button')];
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let ang=0, target=0, vel=0, dragging=false, sx=0, sa=0, moved=0, filter=-1, hover=false, last=performance.now(), downCard=null;
+    const norm=d=>((d%360)+540)%360-180;
+    const front=()=>{let b=0,bd=999;cards.forEach((c,i)=>{const d=Math.abs(norm(i*step+ang));if(d<bd){bd=d;b=i}});return b};
+    const layout=()=>{
+      const W=ring.clientWidth, H=ring.clientHeight, rx=W*.31, ry=H*.27;
+      cards.forEach((c,i)=>{
+        const t=(i*step+ang)*Math.PI/180, z=Math.cos(t);
+        const f=(z+1)/2, x=Math.sin(t)*rx, y=-(1-z)*ry, s=.56+.44*f;
+        const d=Math.abs(norm(i*step+ang)), near=Math.max(0,1-d/(step/2));
+        c.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+        c.style.zIndex=Math.round(z*100)+200;
+        const depth=Math.pow(f,1.1);
+        const lit=filter>=0?Math.max(near,depth*.45):Math.max(near,depth);
+        c.style.filter='brightness('+(.34+.66*lit).toFixed(3)+')';
+        c.style.opacity=(.62+.38*lit).toFixed(3);
+      });
+      const f=front(), p=+cards[f].dataset.p;
+      cards.forEach((c,i)=>c.classList.toggle('front',i===f&&Math.abs(norm(i*step+ang))<6));
+      const m=meta[p]; lab.innerHTML='<b></b>'; lab.querySelector('b').textContent=m.t;
+      desc.textContent=m.d; ring.dataset.href=m.h;
+    };
+    const snapTo=i=>{target=-i*step; const d=norm(target-ang); target=ang+d};
+    const tick=now=>{
+      const dt=Math.min(50,now-last); last=now;
+      if(!dragging){
+        if(Math.abs(vel)>.01){target+=vel*dt; vel*=.92; if(Math.abs(vel)<.02){vel=0; snapTo(front())}}
+        else if(!hover&&!reduce&&document.activeElement!==ring&&filter<0) target-=dt*.005;
+        ang+=(target-ang)*Math.min(1,dt*.012);
+      }
+      layout(); requestAnimationFrame(tick);
+    };
+    ring.addEventListener('pointerdown',e=>{dragging=true;moved=0;sx=e.clientX;sa=ang;vel=0;downCard=e.target.closest('.rc');ring.classList.add('drag');ring.setPointerCapture(e.pointerId)});
+    ring.addEventListener('pointermove',e=>{if(!dragging) return; const dx=e.clientX-sx; moved=Math.max(moved,Math.abs(dx)); const na=sa+dx/ring.clientWidth*220; vel=(na-ang)/16; ang=target=na});
+    const pick=c=>{const i=cards.indexOf(c); if(c.classList.contains('front')) location.hash=c.getAttribute('href').slice(1); else {vel=0; snapTo(i)}};
+    const end=e=>{if(!dragging) return; dragging=false; ring.classList.remove('drag');
+      if(moved<=6&&downCard&&e.type==='pointerup'){vel=0; pick(downCard)} else if(Math.abs(vel)<.02) snapTo(front()); downCard=null};
+    ring.addEventListener('pointerup',end); ring.addEventListener('pointercancel',end);
+    ring.addEventListener('click',e=>{const c=e.target.closest('.rc'); e.preventDefault(); if(c&&e.detail===0) pick(c)});
+    ring.addEventListener('mouseenter',()=>hover=true); ring.addEventListener('mouseleave',()=>hover=false);
+    ring.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'){e.preventDefault();vel=0;snapTo((front()+1)%N)}
+      if(e.key==='ArrowLeft'){e.preventDefault();vel=0;snapTo((front()-1+N)%N)}
+      if(e.key==='Enter'&&ring.dataset.href){location.hash=ring.dataset.href.slice(1)}
+    });
+    chips.forEach(b=>b.addEventListener('click',()=>{
+      filter=+b.dataset.c; chips.forEach(x=>x.classList.toggle('on',x===b));
+      if(filter>=0){vel=0; snapTo(cards.findIndex(c=>+c.dataset.p===filter))}
+    }));
+    snapTo(0); ang=target; requestAnimationFrame(tick);
+  }
+}
+</script>
+<script>
+{
+  const home=document.getElementById('home'), cases=[...document.querySelectorAll('.case')];
+  const ids=cases.map(c=>c.dataset.view);
+  const lb=document.getElementById('lb'), lbImg=lb.querySelector('.lb-stage img');
+  let io=null;
+  function initBook(bk){
+    bk.classList.add('ready');
+    const srcs=bk.dataset.srcs.split(','), n=srcs.length;
+    srcs.forEach(u=>{const im=new Image(); im.src=u});
+    const q=s=>bk.querySelector(s), L=q('.bk-l'), R=q('.bk-r'), leaf=q('.bk-leaf'), F=q('.bk-front'), B=q('.bk-back');
+    const prev=q('.bk-prev'), next=q('.bk-next'), num=q('.bk-n');
+    const bg=(el,i,side)=>{el.style.backgroundImage='url("'+srcs[i]+'")'; el.style.backgroundPosition=side==='l'?'0 0':'100% 0'};
+    let k=0, busy=false; const loop=bk.classList.contains('guide');
+    const ui=()=>{num.textContent=(k+1)+' / '+n; prev.disabled=!loop&&k===0; next.disabled=!loop&&k===n-1};
+    const set=()=>{bg(L,k,'l'); bg(R,k,'r'); ui()};
+    const flip=dir=>{
+      if(busy) return; let t=k+dir; if(loop) t=(t+n)%n; if(t<0||t>=n) return; busy=true;
+      const fwd=dir>0;
+      leaf.classList.toggle('back',!fwd); leaf.classList.remove('go'); leaf.style.transform='rotateY(0deg)'; leaf.style.display='block';
+      if(fwd){bg(F,k,'r'); bg(B,t,'l'); bg(R,t,'r')} else {bg(F,k,'l'); bg(B,t,'r'); bg(L,t,'l')}
+      void leaf.offsetWidth;
+      leaf.classList.add('go'); leaf.style.transform='rotateY('+(fwd?-180:180)+'deg)';
+      const done=()=>{leaf.removeEventListener('transitionend',done); clearTimeout(tm); k=t; set(); leaf.style.display='none'; leaf.classList.remove('go'); busy=false};
+      const tm=setTimeout(done,matchMedia('(prefers-reduced-motion:reduce)').matches?0:950);
+      leaf.addEventListener('transitionend',done);
+    };
+    q('.bk-stage').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(); flip(e.clientX-r.left>r.width/2?1:-1)});
+    prev.addEventListener('click',()=>flip(-1)); next.addEventListener('click',()=>flip(1));
+    bk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();flip(1)} if(e.key==='ArrowLeft'){e.preventDefault();flip(-1)}});
+    let sx=null; q('.bk-stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+    q('.bk-stage').addEventListener('touchend',e=>{if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){flip(dx<0?1:-1); e.preventDefault()} sx=null});
+    set();
+  }
+  const reveal=root=>{
+    if(io) io.disconnect();
+    io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    root.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+  };
+  cases.forEach(c=>c.querySelectorAll('.fig,.cs-txt').forEach(el=>{el.classList.add('reveal');const p=el.parentElement;if(p.matches('.g2,.g3,.vi')){el.style.setProperty('--d',([...p.children].indexOf(el)%4)*0.09+'s')}}));
+  const show=()=>{
+    const h=decodeURIComponent(location.hash.slice(1));
+    const k=ids.indexOf(h);
+    if(k>=0){
+      const c=cases[k];
+      c.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+      c.querySelectorAll('.bk:not(.ready)').forEach(initBook);
+      home.hidden=true; cases.forEach(x=>x.hidden=x!==c);
+      document.title=c.querySelector('h1').textContent+' — 우다인 포트폴리오';
+      window.scrollTo({top:0,behavior:'instant'}); reveal(c);
+      document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.dataset.k==='works'));
+    }else{
+      const wasCase=home.hidden;
+      home.hidden=false; cases.forEach(x=>x.hidden=true);
+      document.title='우다인 포트폴리오';
+      if(wasCase){const t=h&&document.getElementById(h); if(t) t.scrollIntoView({behavior:'instant'}); else window.scrollTo({top:0,behavior:'instant'});}
+      reveal(home);
+    }
+  };
+  /* keep project pages at desktop (16:9 deck) proportions on any screen: lay out at 1440px, then scale */
+  const fit=()=>{const vw=document.documentElement.clientWidth, k=Math.min(1,vw/1440);
+    cases.forEach(c=>{c.style.width=k<1?'1440px':''; c.style.zoom=k<1?k:''})};
+  addEventListener('resize',fit); fit();
+  addEventListener('hashchange',show); show();
+  const stage=lb.querySelector('.lb-stage'), cnt=lb.querySelector('.lb-count'), cap=lb.querySelector('.lb-cap'), th=lb.querySelector('.lb-thumbs');
+  let set=[], cur=0, lastFocus=null;
+  const srcOf=im=>im.currentSrc||im.src||im.dataset.src;
+  const go=(k,instant)=>{
+    cur=(k+set.length)%set.length; const im=set[cur];
+    const apply=()=>{unzoom(); lbImg.src=srcOf(im); lbImg.alt=im.alt; lbImg.classList.toggle('cut',!!im.closest('.cut')); lbImg.classList.remove('out')};
+    if(instant) apply(); else {lbImg.classList.add('out'); setTimeout(apply,160)}
+    cnt.textContent=(cur+1)+' / '+set.length; cap.textContent=im.alt;
+    [...th.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+    th.children[cur]?.scrollIntoView({block:'nearest',inline:'center'});
+    [1,-1].forEach(d=>{const n=set[(cur+d+set.length)%set.length]; if(n){const p=new Image(); p.src=srcOf(n)}});
+  };
+  const open=f=>{
+    const scope=f.closest('.case')||document;
+    set=[...scope.querySelectorAll('[data-zoom] img')];
+    th.innerHTML=set.map((im,i)=>'<button aria-label="'+(i+1)+'번째 이미지"><img src="'+srcOf(im)+'" alt=""></button>').join('');
+    [...th.children].forEach((b,i)=>b.addEventListener('click',e=>{e.stopPropagation();go(i)}));
+    lastFocus=document.activeElement; lb.hidden=false; document.body.style.overflow='hidden';
+    go(set.indexOf(f.querySelector('img')),true); lb.querySelector('.lb-close').focus();
+  };
+  window.__openLB=open;
+  document.addEventListener('click',e=>{const f=e.target.closest('[data-zoom]'); if(f&&!lb.contains(f)) open(f)});
+  const close=()=>{lb.hidden=true; document.body.style.overflow=''; lbImg.removeAttribute('src'); lastFocus&&lastFocus.focus&&lastFocus.focus()};
+  lb.querySelector('.lb-close').addEventListener('click',close);
+  lb.querySelector('.lb-prev').addEventListener('click',e=>{e.stopPropagation();go(cur-1)});
+  lb.querySelector('.lb-next').addEventListener('click',e=>{e.stopPropagation();go(cur+1)});
+  stage.addEventListener('click',e=>{if(e.target===stage) close()});
+  addEventListener('keydown',e=>{if(lb.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') go(cur-1)});
+  /* click / tap the image to zoom in, move to pan, click again to zoom out */
+  let zoomed=false;
+  const origin=(x,y)=>{const r=lbImg.getBoundingClientRect(); lbImg.style.transformOrigin=((x-r.left)/r.width*100)+'% '+((y-r.top)/r.height*100)+'%'};
+  function unzoom(){zoomed=false; lbImg.classList.remove('zoom'); lbImg.style.transformOrigin='50% 50%'}
+  lbImg.addEventListener('click',e=>{e.stopPropagation(); if(zoomed){unzoom();return} origin(e.clientX,e.clientY); zoomed=true; lbImg.classList.add('zoom')});
+  lbImg.addEventListener('mousemove',e=>{if(zoomed) origin(e.clientX,e.clientY)});
+  let sx=null, moved=false;
+  stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX; moved=false},{passive:true});
+  stage.addEventListener('touchmove',e=>{moved=true; if(zoomed&&e.touches.length===1){origin(e.touches[0].clientX,e.touches[0].clientY)}},{passive:true});
+  stage.addEventListener('touchend',e=>{if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(!zoomed&&Math.abs(dx)>45) go(cur+(dx<0?1:-1)); sx=null});
+}
+</script>
+
 </body>
 </html>

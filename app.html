@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>READY GO! 앱 프로토타입</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+html,body{margin:0;width:390px;height:844px;overflow:hidden;background:#fff}
+.dcapp{position:relative;width:390px;height:844px;overflow:hidden;font-family:'Inter','Noto Sans KR',system-ui,sans-serif}
+.dcapp *{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+.dcapp *::-webkit-scrollbar{display:none;width:0;height:0}
+.dcapp a{color:#3E3E3E;text-decoration:none}
+.dcapp a:hover{color:#1F1F1F}
+.dcapp a{color:#3E3E3E;text-decoration:none}
+.dcapp a:hover{color:#1F1F1F}
+.dcapp a,.dcapp button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,opacity .12s ease}
+.dcapp a:active,.dcapp button:active{transform:scale(0.96);opacity:.85}
+.dcapp a{color:#3E3E3E;text-decoration:none}
+.dcapp a:hover{color:#1F1F1F}
+.dcapp a,.dcapp button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,opacity .12s ease}
+.dcapp a:active,.dcapp button:active{transform:scale(0.97);opacity:.85}
+.dcapp a{color:#3E3E3E;text-decoration:none}
+.dcapp a:hover{color:#1F1F1F}
+.dcapp a,.dcapp button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,opacity .12s ease}
+.dcapp a:active,.dcapp button:active{transform:scale(0.97);opacity:.85}
+.dcapp input::placeholder{color:#7A7A7A}
+.dcapp a{color:#3E3E3E;text-decoration:none}
+.dcapp a:hover{color:#1F1F1F}
+.dcapp a,.dcapp button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,opacity .12s ease}
+.dcapp a:active,.dcapp button:active{transform:scale(0.97);opacity:.85}
+.dcapp input[type=range]{accent-color:#5FC9BC}
+</style></head><body>
+<div class="dcapp" id="dcApp"></div>
+<div id="dcTpl" hidden><template data-screen="Splash"><a href="Main.dc.html" style="width: 390px; height: 844px; box-sizing: border-box; background: #FBFFEC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px">
+  <img src="app-logo.webp" alt="READY GO! 로고" style="width: 210px; height: 154px; object-fit: contain">
+  <span style="font-size: 17px; letter-spacing: -0.2px">외출 준비 큐레이터: READY GO!</span>
+</a></template><template data-screen="Main"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 0 32px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 24px">
+      <a href="Splash.dc.html" aria-label="READY GO! 처음 화면"><img src="app-logo.webp" alt="READY GO!" style="width: 58px; height: 42px; object-fit: contain; display: block"></a>
+      <a href="Profile.dc.html" aria-label="내 프로필" style="width: 48px; height: 48px; border-radius: 24px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+      </a>
+    </div>
+
+    <div style="padding: 0 24px; display: flex; flex-direction: column">
+      <span style="font-size: 58px; line-height: 1.05; letter-spacing: -1.5px">Today’s</span>
+      <div style="display: flex; align-items: baseline; gap: 14px">
+        <span style="font-size: 58px; line-height: 1.1; letter-spacing: -1.5px">Outing</span>
+        <span style="font-size: 18px; letter-spacing: -0.3px">{{dateLabel}}</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 14px; padding: 0 24px; overflow-x: auto; flex: 0 0 auto">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+        <a href="{{c.href}}" style="flex: 0 0 186px; height: 204px; box-sizing: border-box; border-radius: 24px; background: {{c.bg}}; padding: 12px 12px 0; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; padding: 5px 14px; border-radius: 8px; background: {{c.chip}}">총 {{c.min}}분</span>
+            <span style="flex: 1; height: 6px; border-radius: 3px; background: {{c.chip}}; overflow: hidden"><span style="display: block; height: 6px; border-radius: 3px; background: #FFFFFF; width: {{c.progress}}"></span></span>
+          </div>
+          <span style="font-size: 32px; line-height: 1.15; padding-left: 4px; white-space: pre-line; color: #2E2E2E">{{c.title}}</span>
+          <img src="{{c.img}}" alt="" style="position: absolute; right: -26px; bottom: -30px; width: 118px; height: 118px">
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 16px; text-align: center">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="5">
+        <button onClick="{{d.pick}}" aria-pressed="{{d.sel}}" style="min-height: 52px; padding: 4px 0 0; border: none; background: none; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; color: #3E3E3E; font-weight: {{d.weight}}; display: flex; flex-direction: column; align-items: center; justify-content: flex-start">
+          {{d.label}}
+          <span aria-hidden="true" style="margin-top: 6px; width: 12px; height: 12px; border-radius: 6px; background: {{d.dot}}"></span>
+          <span aria-hidden="true" style="width: 2px; height: 10px; background: {{d.dot}}"></span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 24px; margin-top: -8px">
+      <button onClick="{{toggleDone}}" aria-pressed="{{onlyDone}}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: none; background: none; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; color: #3E3E3E">
+        <span style="width: 18px; height: 18px; border-radius: 9px; background: {{doneDot}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+        완료된 것만 보기
+      </button>
+      <span style="display: flex; align-items: center; border: 2px solid #AEE8E1; border-radius: 999px; font-size: 15px">
+        <button aria-label="전날" onClick="{{prevDay}}" style="width: 40px; height: 40px; border: none; background: none; font-size: 18px; color: #3E3E3E">‹</button>
+        <button onClick="{{goToday}}" style="min-height: 40px; padding: 0 4px; border: none; background: none; font-family: inherit; font-size: 15px; color: #3E3E3E">{{pillLabel}}</button>
+        <button aria-label="다음날" onClick="{{nextDay}}" style="width: 40px; height: 40px; border: none; background: none; font-size: 18px; color: #3E3E3E">›</button>
+      </span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px; padding: 0 24px">
+      <sc-for list="{{timeline}}" as="g" hint-placeholder-count="4">
+        <div style="display: flex; gap: 14px; align-items: stretch">
+          <div style="width: 44px; display: flex; flex-direction: column; padding-top: 18px; gap: 8px">
+            <span style="font-size: 14px; color: #6E6E6E">{{g.start}}</span>
+            <span aria-hidden="true" style="flex: 1; width: 2px; margin-left: 18px; background: #EAEAEA"></span>
+          </div>
+          <a href="{{g.href}}" style="flex: 1; min-width: 0; border-radius: 26px; background: {{g.tl}}; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden">
+            <img src="{{g.img}}" alt="" style="position: absolute; right: -20px; top: -16px; width: 108px; height: 108px">
+            <span style="display: flex; flex-direction: column; gap: 4px; padding-right: 72px; position: relative">
+              <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 15px">{{g.name}}</span>
+              <span style="font-size: 15px">{{g.range}}</span>
+              <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 15px">총 {{g.min}}분 · {{g.status}}</span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 6px; position: relative">
+              <sc-for list="{{g.steps}}" as="st" hint-placeholder-count="4">
+                <span style="display: flex; align-items: center; gap: 12px; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; text-decoration: {{st.deco}}">
+                  <span style="width: 40px; font-family: 'Inter', sans-serif">{{st.time}}</span>
+                  <span style="flex: 1">{{st.label}}</span>
+                  <sc-if value="{{st.now}}" hint-placeholder-val="{{ false }}">
+                    <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: #3E3E3E"></span>
+                  </sc-if>
+                  <span>{{st.dur}}분</span>
+                </span>
+              </sc-for>
+            </span>
+          </a>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{showLeave}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 14px; align-items: center">
+          <span style="width: 44px; font-size: 14px; color: #6E6E6E">09:00</span>
+          <div style="flex: 1; height: 68px; border-radius: 34px; background: #EDC14A; position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none">
+            <span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{fillW}}; border-radius: 34px; background: #FDE3A0; transition: {{fillAnim}}"></span>
+            <img src="app-entry.webp" alt="" draggable="false" style="position: absolute; right: -14px; top: -20px; width: 104px; height: 104px; opacity: {{imgOp}}; transition: opacity .25s ease; pointer-events: none">
+            <span aria-hidden="true" style="position: absolute; left: 76px; top: 0; bottom: 0; display: flex; align-items: center; gap: 6px; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; opacity: {{hintOp}}; pointer-events: none">현관 출발 <span style="font-family: 'Inter', sans-serif; letter-spacing: -2px">›››</span></span>
+            <sc-if value="{{left}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; left: 24px; top: 0; bottom: 0; display: flex; align-items: center; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; pointer-events: none">출발 완료! 좋은 하루 보내요</span>
+            </sc-if>
+            <button aria-label="{{knobLabel}}" onPointerDown="{{slideDown}}" onPointerMove="{{slideMove}}" onPointerUp="{{slideUp}}" onPointerCancel="{{slideUp}}" onKeyDown="{{slideKey}}" onClick="{{slideClick}}" style="position: absolute; left: 9px; top: 9px; width: 50px; height: 50px; padding: 0; border: none; border-radius: 25px; background: #FFFAEA; box-shadow: 0 2px 6px rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center; transform: translateX({{knobX}}); transition: {{knobAnim}}; touch-action: none; cursor: grab">
+              <sc-if value="{{notLeft}}" hint-placeholder-val="{{ true }}">
+                <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M3 17.2V9.2C3 8.5 3.6 8 4.3 8.1L7.6 8.6C8.1 8.7 8.5 9.1 8.6 9.6L9 11.5C9.3 12.6 10.3 13.3 11.4 13.3H13L19.2 14.8C20.8 15.2 21.6 16 21.6 17V17.2Z" fill="#E3A830"></path><path d="M2.5 17.9H21.8V18.7C21.8 19.5 21.2 20.1 20.4 20.1H3.6C3 20.1 2.5 19.6 2.5 19Z" fill="#B97A12"></path><path d="M10.9 15.7l1-1.6M13.2 16.1l1-1.5M15.5 16.4l.9-1.3" stroke="#FFFAEA" stroke-width="1.2" stroke-linecap="round" fill="none"></path><path d="M3 11.2h2.6" stroke="#FFFAEA" stroke-width="1.2" stroke-linecap="round"></path></svg>
+              </sc-if>
+              <sc-if value="{{left}}" hint-placeholder-val="{{ false }}">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B97A12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg>
+              </sc-if>
+            </button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template><template data-screen="Setup"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 18px 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 6px">
+      <a href="Main.dc.html" aria-label="홈으로"><img src="app-logo.webp" alt="READY GO!" style="width: 58px; height: 42px; object-fit: contain; display: block"></a>
+      <a href="Profile.dc.html" aria-label="내 프로필" style="width: 48px; height: 48px; border-radius: 24px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+      </a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; padding: 0 2px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 11px; padding-left: 2px">기상 시간</span>
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 30px; letter-spacing: -0.5px; line-height: 1.2">Wake-up Time</span>
+        <div style="display: flex; gap: 6px">
+          <button aria-label="기상 시간 5분 앞당기기" onClick="{{wakeEarlier}}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #F2F2F2; color: #3E3E3E; font-size: 22px; cursor: pointer">−</button>
+          <button aria-label="기상 시간 5분 늦추기" onClick="{{wakeLater}}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #F2F2F2; color: #3E3E3E; font-size: 22px; cursor: pointer">+</button>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 12px">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 50px; letter-spacing: 1px; line-height: 1.1">{{wakeHM}} {{wakeAP}}</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; padding: 0 2px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 11px; padding-left: 2px">외출 시간</span>
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 30px; letter-spacing: -0.5px; line-height: 1.2">Outing Time</span>
+        <div style="display: flex; gap: 6px">
+          <button aria-label="외출 시간 5분 앞당기기" onClick="{{outEarlier}}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #F2F2F2; color: #3E3E3E; font-size: 22px; cursor: pointer">−</button>
+          <button aria-label="외출 시간 5분 늦추기" onClick="{{outLater}}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #F2F2F2; color: #3E3E3E; font-size: 22px; cursor: pointer">+</button>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 12px">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 50px; letter-spacing: 1px; line-height: 1.1">{{outHM}} {{outAP}}</span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 22px; background: {{noteBg}}; font-family: 'Noto Sans KR', sans-serif">
+      <span style="font-size: 14px">준비 시간 {{window}}분</span>
+      <span style="font-size: 12px; color: #4A4A4A">{{note}}</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+        <a href="{{t.href}}" style="height: 150px; box-sizing: border-box; border-radius: 24px; background: #F2F2F2; display: flex; flex-direction: column; align-items: center; padding-top: 10px; position: relative">
+          <img src="{{t.img}}" alt="{{t.alt}}" style="width: 106px; height: 106px">
+          <span style="position: absolute; left: 18px; bottom: 10px; font-size: 13px; font-weight: 600">{{t.start}}</span>
+          <span style="position: absolute; right: 16px; bottom: 10px; font-size: 11px; color: #5E5E5E">{{t.min}}분</span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template><template data-screen="Routines"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 20px 32px; display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px">
+      <a href="Main.dc.html" aria-label="홈으로"><img src="app-logo.webp" alt="READY GO!" style="width: 58px; height: 42px; object-fit: contain; display: block"></a>
+      <a href="Profile.dc.html" aria-label="내 프로필" style="width: 48px; height: 48px; border-radius: 24px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+      </a>
+    </div>
+
+    <div style="margin-top: 26px; display: flex; flex-direction: column; padding: 0 6px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">루틴 보관함</span>
+      <span style="font-size: 44px; letter-spacing: -1px; line-height: 1.15">My Routine</span>
+    </div>
+
+    <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 4px; padding: 0 6px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">오늘 적용 중</span>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 6px; background: #AEE8E1; flex: 0 0 auto"></span>
+        <span style="font-size: 22px; letter-spacing: -0.3px">{{active.flat}}</span>
+        <span style="margin-left: auto; font-size: 16px">{{active.wake}} → {{active.out}}</span>
+      </div>
+    </div>
+
+    <div role="group" aria-label="루틴 분류" style="margin-top: 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+        <button onClick="{{f.pick}}" aria-pressed="{{f.sel}}" style="min-height: 52px; padding: 4px 0 0; border: none; background: none; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: {{f.weight}}; color: #3E3E3E; display: flex; flex-direction: column; align-items: center">
+          {{f.label}}
+          <span aria-hidden="true" style="margin-top: 6px; width: 12px; height: 12px; border-radius: 6px; background: {{f.dot}}"></span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 14px">
+      <sc-for list="{{routines}}" as="r" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <button onClick="{{r.toggle}}" aria-expanded="{{r.open}}" style="position: relative; overflow: hidden; min-height: 208px; box-sizing: border-box; padding: 14px 16px 18px; border: none; border-radius: 28px; background: {{r.bg}}; text-align: left; font-family: inherit; color: #3E3E3E; display: flex; flex-direction: column; gap: 12px">
+            <span style="display: flex; align-items: center; gap: 8px; width: 100%">
+              <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; padding: 5px 14px; border-radius: 8px; background: {{r.chip}}">총 {{r.total}}분</span>
+              <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; padding: 5px 14px; border-radius: 8px; background: {{r.chip}}">{{r.tag}}</span>
+              <sc-if value="{{r.isActive}}" hint-placeholder-val="{{ false }}">
+                <span style="margin-left: auto; display: flex; align-items: center; gap: 6px; font-family: 'Noto Sans KR', sans-serif; font-size: 12px; background: #FFFEFC; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: #5FC9BC"></span>적용 중</span>
+              </sc-if>
+            </span>
+            <span style="font-size: 32px; line-height: 1.12; letter-spacing: -0.3px; white-space: pre-line; color: #2E2E2E; position: relative">{{r.title}}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px; position: relative">
+              <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">{{r.name}}</span>
+              <span style="font-size: 16px">{{r.wake}} → {{r.out}}</span>
+            </span>
+            <img src="{{r.img}}" alt="" style="position: absolute; right: -26px; bottom: -34px; width: 150px; height: 150px">
+          </button>
+
+          <sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}">
+            <div style="background: #F2F2F2; border-radius: 28px; padding: 10px 16px 16px; display: flex; flex-direction: column">
+              <sc-for list="{{r.stages}}" as="st" hint-placeholder-count="4">
+                <a href="{{st.href}}" style="display: flex; align-items: center; gap: 14px; min-height: 62px">
+                  <img src="{{st.img}}" alt="" style="width: 46px; height: 46px">
+                  <span style="display: flex; flex-direction: column; gap: 2px; flex: 1">
+                    <span style="font-size: 16px">{{st.title}}</span>
+                    <span style="font-size: 13px; color: #5E5E5E">{{st.range}}</span>
+                  </span>
+                  <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">{{st.min}}분</span>
+                </a>
+              </sc-for>
+              <div style="display: flex; gap: 10px; margin-top: 8px; align-items: center">
+                <button onClick="{{r.apply}}" style="flex: 1; min-height: 48px; border-radius: 999px; border: 2px solid #AEE8E1; background: {{r.applyBg}}; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: #3E3E3E">{{r.applyLabel}}</button>
+                <a href="Setup.dc.html" style="min-height: 48px; padding: 0 8px; display: flex; align-items: center; font-family: 'Noto Sans KR', sans-serif; font-size: 14px">시간 수정 ›</a>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+        <span style="padding: 28px 0; text-align: center; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; color: #5E5E5E">이 분류에 저장된 루틴이 없어요</span>
+      </sc-if>
+
+      <button onClick="{{addRoutine}}" style="min-height: 112px; border: none; border-radius: 28px; background: #F2F2F2; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: #3E3E3E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+        <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 22px; background: #6B6B6B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+        지금 시간 설정을 새 루틴으로 저장
+      </button>
+    </div>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template><template data-screen="Stage"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 24px 32px; display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" aria-label="홈으로"><img src="app-logo.webp" alt="READY GO!" style="width: 58px; height: 42px; object-fit: contain; display: block"></a>
+      <a href="Profile.dc.html" aria-label="내 프로필" style="width: 48px; height: 48px; border-radius: 24px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+      </a>
+    </div>
+
+    <div style="margin-top: 24px; height: 342px; flex: 0 0 auto; border-radius: 34px; background: #F2F2F2; display: flex; align-items: center; justify-content: center">
+      <img src="{{s.img}}" alt="{{s.title}} 일러스트" style="width: 250px; height: 250px">
+    </div>
+
+    <nav aria-label="준비 단계" style="display: flex; justify-content: center; margin-top: 6px">
+      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+        <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.current}}" style="width: 44px; height: 36px; display: flex; align-items: center; justify-content: center">
+          <span style="width: {{tb.w}}; height: 10px; border-radius: 5px; background: {{tb.fill}}"></span>
+        </a>
+      </sc-for>
+    </nav>
+
+    <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 10px; padding-left: 4px">
+      <span style="font-size: 38px; letter-spacing: -0.5px; line-height: 1.1">{{s.title}}</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">{{s.ko}}</span>
+    </div>
+
+    <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 2px; padding-left: 4px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">시작 시간</span>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 48px; letter-spacing: 1px; line-height: 1.15">{{s.startHM}} {{s.startAP}}</span>
+      </div>
+    </div>
+    <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 2px; padding-left: 4px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">종료 시간</span>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 48px; letter-spacing: 1px; line-height: 1.15">{{s.endHM}} {{s.endAP}}</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 34px; display: flex; align-items: baseline; gap: 10px; padding-left: 4px">
+      <span style="font-size: 26px; letter-spacing: -0.3px">To do</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">이 공간에서 할 일</span>
+      <span style="margin-left: auto; font-size: 14px; color: #5E5E5E">{{doneCount}} / {{itemCount}}</span>
+    </div>
+    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <button onClick="{{it.pick}}" aria-pressed="{{it.on}}" style="display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 18px; border: none; border-radius: 22px; background: #F2F2F2; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; color: {{it.text}}; text-align: left">
+          <sc-if value="{{it.on}}" hint-placeholder-val="{{ false }}">
+            <span style="width: 26px; height: 26px; border-radius: 13px; background: {{it.fill}}; display: flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3E3E3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+          </sc-if>
+          <sc-if value="{{it.off}}" hint-placeholder-val="{{ true }}">
+            <span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 13px; border: 2px solid #C9C9C9; flex: 0 0 auto"></span>
+          </sc-if>
+          <span style="text-decoration: {{it.deco}}">{{it.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center">
+      <a href="{{prevHref}}" style="min-height: 48px; display: flex; align-items: center; padding: 0 4px; font-size: 15px">{{prevLabel}}</a>
+      <a href="{{nextHref}}" style="min-height: 48px; display: flex; align-items: center; padding: 0 22px; border-radius: 999px; background: {{nextBg}}; font-size: 15px">{{nextLabel}}</a>
+    </div>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template><template data-screen="Stage2"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 24px 32px; display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" aria-label="홈으로"><img src="app-logo.webp" alt="READY GO!" style="width: 58px; height: 42px; object-fit: contain; display: block"></a>
+      <a href="Profile.dc.html" aria-label="내 프로필" style="width: 48px; height: 48px; border-radius: 24px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+      </a>
+    </div>
+
+    <div style="margin-top: 24px; height: 342px; flex: 0 0 auto; border-radius: 34px; background: #F2F2F2; display: flex; align-items: center; justify-content: center">
+      <img src="{{s.img}}" alt="{{s.title}} 일러스트" style="width: 250px; height: 250px">
+    </div>
+
+    <nav aria-label="준비 단계" style="display: flex; justify-content: center; margin-top: 6px">
+      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+        <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.current}}" style="width: 44px; height: 36px; display: flex; align-items: center; justify-content: center">
+          <span style="width: {{tb.w}}; height: 10px; border-radius: 5px; background: {{tb.fill}}"></span>
+        </a>
+      </sc-for>
+    </nav>
+
+    <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 10px; padding-left: 4px">
+      <span style="font-size: 38px; letter-spacing: -0.5px; line-height: 1.1">{{s.title}}</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">{{s.ko}}</span>
+    </div>
+
+    <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 2px; padding-left: 4px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">시작 시간</span>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 48px; letter-spacing: 1px; line-height: 1.15">{{s.startHM}} {{s.startAP}}</span>
+      </div>
+    </div>
+    <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 2px; padding-left: 4px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">종료 시간</span>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 48px; letter-spacing: 1px; line-height: 1.15">{{s.endHM}} {{s.endAP}}</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 34px; display: flex; align-items: baseline; gap: 10px; padding-left: 4px">
+      <span style="font-size: 26px; letter-spacing: -0.3px">To do</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">이 공간에서 할 일</span>
+      <span style="margin-left: auto; font-size: 14px; color: #5E5E5E">{{doneCount}} / {{itemCount}}</span>
+    </div>
+    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <button onClick="{{it.pick}}" aria-pressed="{{it.on}}" style="display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 18px; border: none; border-radius: 22px; background: #F2F2F2; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; color: {{it.text}}; text-align: left">
+          <sc-if value="{{it.on}}" hint-placeholder-val="{{ false }}">
+            <span style="width: 26px; height: 26px; border-radius: 13px; background: {{it.fill}}; display: flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3E3E3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+          </sc-if>
+          <sc-if value="{{it.off}}" hint-placeholder-val="{{ true }}">
+            <span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 13px; border: 2px solid #C9C9C9; flex: 0 0 auto"></span>
+          </sc-if>
+          <span style="text-decoration: {{it.deco}}">{{it.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center">
+      <a href="{{prevHref}}" style="min-height: 48px; display: flex; align-items: center; padding: 0 4px; font-size: 15px">{{prevLabel}}</a>
+      <a href="{{nextHref}}" style="min-height: 48px; display: flex; align-items: center; padding: 0 22px; border-radius: 999px; background: {{nextBg}}; font-size: 15px">{{nextLabel}}</a>
+    </div>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template><template data-screen="Stage3"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 24px 32px; display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" aria-label="홈으로"><img src="app-logo.webp" alt="READY GO!" style="width: 58px; height: 42px; object-fit: contain; display: block"></a>
+      <a href="Profile.dc.html" aria-label="내 프로필" style="width: 48px; height: 48px; border-radius: 24px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+      </a>
+    </div>
+
+    <div style="margin-top: 24px; height: 342px; flex: 0 0 auto; border-radius: 34px; background: #F2F2F2; display: flex; align-items: center; justify-content: center">
+      <img src="{{s.img}}" alt="{{s.title}} 일러스트" style="width: 250px; height: 250px">
+    </div>
+
+    <nav aria-label="준비 단계" style="display: flex; justify-content: center; margin-top: 6px">
+      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+        <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.current}}" style="width: 44px; height: 36px; display: flex; align-items: center; justify-content: center">
+          <span style="width: {{tb.w}}; height: 10px; border-radius: 5px; background: {{tb.fill}}"></span>
+        </a>
+      </sc-for>
+    </nav>
+
+    <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 10px; padding-left: 4px">
+      <span style="font-size: 38px; letter-spacing: -0.5px; line-height: 1.1">{{s.title}}</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">{{s.ko}}</span>
+    </div>
+
+    <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 2px; padding-left: 4px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">시작 시간</span>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 48px; letter-spacing: 1px; line-height: 1.15">{{s.startHM}} {{s.startAP}}</span>
+      </div>
+    </div>
+    <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 2px; padding-left: 4px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">종료 시간</span>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 48px; letter-spacing: 1px; line-height: 1.15">{{s.endHM}} {{s.endAP}}</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 34px; display: flex; align-items: baseline; gap: 10px; padding-left: 4px">
+      <span style="font-size: 26px; letter-spacing: -0.3px">To do</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">이 공간에서 할 일</span>
+      <span style="margin-left: auto; font-size: 14px; color: #5E5E5E">{{doneCount}} / {{itemCount}}</span>
+    </div>
+    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <button onClick="{{it.pick}}" aria-pressed="{{it.on}}" style="display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 18px; border: none; border-radius: 22px; background: #F2F2F2; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; color: {{it.text}}; text-align: left">
+          <sc-if value="{{it.on}}" hint-placeholder-val="{{ false }}">
+            <span style="width: 26px; height: 26px; border-radius: 13px; background: {{it.fill}}; display: flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3E3E3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+          </sc-if>
+          <sc-if value="{{it.off}}" hint-placeholder-val="{{ true }}">
+            <span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 13px; border: 2px solid #C9C9C9; flex: 0 0 auto"></span>
+          </sc-if>
+          <span style="text-decoration: {{it.deco}}">{{it.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center">
+      <a href="{{prevHref}}" style="min-height: 48px; display: flex; align-items: center; padding: 0 4px; font-size: 15px">{{prevLabel}}</a>
+      <a href="{{nextHref}}" style="min-height: 48px; display: flex; align-items: center; padding: 0 22px; border-radius: 999px; background: {{nextBg}}; font-size: 15px">{{nextLabel}}</a>
+    </div>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template><template data-screen="Stage4"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 24px 32px; display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" aria-label="홈으로"><img src="app-logo.webp" alt="READY GO!" style="width: 58px; height: 42px; object-fit: contain; display: block"></a>
+      <a href="Profile.dc.html" aria-label="내 프로필" style="width: 48px; height: 48px; border-radius: 24px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+      </a>
+    </div>
+
+    <div style="margin-top: 24px; height: 342px; flex: 0 0 auto; border-radius: 34px; background: #F2F2F2; display: flex; align-items: center; justify-content: center">
+      <img src="{{s.img}}" alt="{{s.title}} 일러스트" style="width: 250px; height: 250px">
+    </div>
+
+    <nav aria-label="준비 단계" style="display: flex; justify-content: center; margin-top: 6px">
+      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+        <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.current}}" style="width: 44px; height: 36px; display: flex; align-items: center; justify-content: center">
+          <span style="width: {{tb.w}}; height: 10px; border-radius: 5px; background: {{tb.fill}}"></span>
+        </a>
+      </sc-for>
+    </nav>
+
+    <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 10px; padding-left: 4px">
+      <span style="font-size: 38px; letter-spacing: -0.5px; line-height: 1.1">{{s.title}}</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">{{s.ko}}</span>
+    </div>
+
+    <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 2px; padding-left: 4px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">시작 시간</span>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 48px; letter-spacing: 1px; line-height: 1.15">{{s.startHM}} {{s.startAP}}</span>
+      </div>
+    </div>
+    <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 2px; padding-left: 4px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px">종료 시간</span>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6B6B6B"></circle><path d="M12 6.5v5.5l3.5 3.5" stroke="#FFFEFC" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+        <span style="font-size: 48px; letter-spacing: 1px; line-height: 1.15">{{s.endHM}} {{s.endAP}}</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 34px; display: flex; align-items: baseline; gap: 10px; padding-left: 4px">
+      <span style="font-size: 26px; letter-spacing: -0.3px">To do</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">이 공간에서 할 일</span>
+      <span style="margin-left: auto; font-size: 14px; color: #5E5E5E">{{doneCount}} / {{itemCount}}</span>
+    </div>
+    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <button onClick="{{it.pick}}" aria-pressed="{{it.on}}" style="display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 18px; border: none; border-radius: 22px; background: #F2F2F2; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; color: {{it.text}}; text-align: left">
+          <sc-if value="{{it.on}}" hint-placeholder-val="{{ false }}">
+            <span style="width: 26px; height: 26px; border-radius: 13px; background: {{it.fill}}; display: flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3E3E3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+          </sc-if>
+          <sc-if value="{{it.off}}" hint-placeholder-val="{{ true }}">
+            <span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 13px; border: 2px solid #C9C9C9; flex: 0 0 auto"></span>
+          </sc-if>
+          <span style="text-decoration: {{it.deco}}">{{it.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center">
+      <a href="{{prevHref}}" style="min-height: 48px; display: flex; align-items: center; padding: 0 4px; font-size: 15px">{{prevLabel}}</a>
+      <a href="{{nextHref}}" style="min-height: 48px; display: flex; align-items: center; padding: 0 22px; border-radius: 999px; background: {{nextBg}}; font-size: 15px">{{nextLabel}}</a>
+    </div>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template><template data-screen="Alarm"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 20px 32px; display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px">
+      <a href="Main.dc.html" aria-label="홈으로"><img src="app-logo.webp" alt="READY GO!" style="width: 58px; height: 42px; object-fit: contain; display: block"></a>
+      <a href="Profile.dc.html" aria-label="내 프로필" style="width: 48px; height: 48px; border-radius: 24px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+      </a>
+    </div>
+
+    <div style="margin-top: 22px; display: flex; flex-direction: column; padding: 0 6px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">시계가 들려줄 멘트</span>
+      <span style="font-size: 44px; letter-spacing: -1px; line-height: 1.15">Alarm Message</span>
+    </div>
+
+    <div style="margin-top: 14px; display: flex; align-items: center; gap: 10px; padding: 0 6px">
+      <span style="display: flex; flex-direction: column; gap: 4px; flex: 1">
+        <span style="display: flex; align-items: center; gap: 6px; font-family: 'Noto Sans KR', sans-serif; font-size: 12px">다음 알람<span aria-hidden="true" style="width: 3px; height: 3px; border-radius: 2px; background: #3E3E3E"></span><span style="font-family: 'Inter', sans-serif">{{nextTitle}}</span></span>
+        <span style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 30px; line-height: 1; letter-spacing: 0.5px">{{nextHM}}</span><span style="font-size: 13px; line-height: 1; letter-spacing: 0.5px">{{nextAP}}</span></span>
+      </span>
+      <a href="Voice.dc.html" style="min-height: 44px; padding: 0 16px; border-radius: 999px; background: #F2F2F2; display: flex; align-items: center; gap: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 13px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#3E3E3E"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4" stroke="#3E3E3E" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
+        차분한 목소리 ›
+      </a>
+    </div>
+
+    <div role="tablist" aria-label="시계 단계" style="margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="min-height: 96px; border: none; border-radius: 22px; background: {{t.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #3E3E3E; opacity: {{t.op}}">
+          <img src="{{t.img}}" alt="" style="width: 54px; height: 54px">
+          {{t.short}}
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top: 12px; border-radius: 30px; background: {{cur.color}}; padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 0 4px">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 24px; letter-spacing: -0.3px">{{cur.title}}</span><span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">{{cur.ko}}</span></span>
+          <span style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 30px; line-height: 1.1">{{cur.hm}}</span><span style="font-size: 12px">{{cur.ap}}</span></span>
+        </span>
+        <button role="switch" aria-checked="{{cur.on}}" aria-label="{{cur.title}} 알람 켜기" onClick="{{cur.toggle}}" style="width: 54px; height: 32px; padding: 0 4px; border-radius: 16px; border: none; background: {{cur.track}}; display: flex; align-items: center; justify-content: {{cur.side}}; flex: 0 0 auto">
+          <span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.18)"></span>
+        </button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; opacity: {{cur.op}}">
+        <sc-for list="{{slots}}" as="sl" hint-placeholder-count="4">
+          <div style="border-radius: 22px; background: #FFFEFC; padding: 6px 8px 6px 16px; display: flex; flex-direction: column">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <button onClick="{{sl.toggle}}" aria-expanded="{{sl.open}}" style="flex: 1; min-height: 60px; padding: 8px 0; border: none; background: none; text-align: left; font-family: inherit; color: #3E3E3E; display: flex; flex-direction: column; gap: 4px">
+                <span style="display: flex; align-items: baseline; gap: 8px; width: 100%">
+                  <span style="font-size: 15px">{{sl.time}}</span>
+                  <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; color: #5E5E5E">{{sl.label}}</span>
+                  <span style="margin-left: auto; font-family: 'Noto Sans KR', sans-serif; font-size: 12px">{{sl.editLabel}}</span>
+                </span>
+                <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 15px; line-height: 1.5">“{{sl.text}}”</span>
+              </button>
+              <button aria-label="{{sl.aria}}" onClick="{{sl.play}}" style="width: 44px; height: 44px; flex: 0 0 auto; border: none; border-radius: 22px; background: {{sl.btnBg}}; display: flex; align-items: center; justify-content: center">
+                <sc-if value="{{sl.idle}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#3E3E3E"><path d="M7 4.5v15l12.5-7.5z"></path></svg></sc-if>
+                <sc-if value="{{sl.playing}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#3E3E3E"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+              </button>
+            </div>
+
+            <sc-if value="{{sl.open}}" hint-placeholder-val="{{ false }}">
+              <div role="radiogroup" aria-label="멘트 고르기" style="display: flex; flex-direction: column; gap: 4px; padding: 4px 4px 12px 0; border-top: 1px solid #EFEFEF">
+                <sc-for list="{{sl.groups}}" as="gr" hint-placeholder-count="3">
+                  <span style="margin-top: 10px; font-family: 'Noto Sans KR', sans-serif; font-size: 12px; color: #5E5E5E">{{gr.name}}</span>
+                  <sc-for list="{{gr.opts}}" as="op" hint-placeholder-count="2">
+                    <div style="display: flex; align-items: center; gap: 8px">
+                      <button role="radio" aria-checked="{{op.sel}}" onClick="{{op.pick}}" style="flex: 1; min-height: 48px; padding: 8px 12px; border: none; border-radius: 16px; background: {{op.bg}}; text-align: left; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; line-height: 1.45; color: #3E3E3E; display: flex; align-items: center; gap: 10px">
+                        <span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 9px; border: 2px solid {{op.ring}}; display: flex; align-items: center; justify-content: center; flex: 0 0 auto"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{op.dot}}"></span></span>
+                        {{op.text}}
+                      </button>
+                      <button aria-label="{{op.aria}}" onClick="{{op.play}}" style="width: 40px; height: 40px; flex: 0 0 auto; border: none; border-radius: 20px; background: #F2F2F2; display: flex; align-items: center; justify-content: center">
+                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="#3E3E3E"><path d="M7 4.5v15l12.5-7.5z"></path></svg>
+                      </button>
+                    </div>
+                  </sc-for>
+                </sc-for>
+                <label for="{{sl.inputId}}" style="margin-top: 10px; font-family: 'Noto Sans KR', sans-serif; font-size: 12px; color: #5E5E5E">직접 쓰기</label>
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <input id="{{sl.inputId}}" type="text" value="{{draft}}" onInput="{{setDraft}}" placeholder="내가 듣고 싶은 멘트를 적어보세요" maxlength="60" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; border: none; border-radius: 16px; background: #F2F2F2; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: #3E3E3E">
+                  <button onClick="{{sl.saveCustom}}" style="height: 48px; padding: 0 16px; border: none; border-radius: 16px; background: {{cur.dark}}; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: #3E3E3E">저장</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; display: flex; align-items: baseline; gap: 10px; padding: 0 6px">
+      <span style="font-size: 26px; letter-spacing: -0.3px">Helper</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">준비 도우미</span>
+    </div>
+    <div style="margin-top: 8px; display: flex; flex-direction: column; padding: 0 6px">
+      <sc-for list="{{helpers}}" as="h" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 58px; border-bottom: 1px solid #EFEFEF">
+          <span style="flex: 1; font-family: 'Noto Sans KR', sans-serif; font-size: 15px">{{h.label}}</span>
+          <button role="switch" aria-checked="{{h.on}}" aria-label="{{h.label}}" onClick="{{h.pick}}" style="width: 54px; height: 32px; padding: 0 4px; border-radius: 16px; border: none; background: {{h.track}}; display: flex; align-items: center; justify-content: {{h.side}}">
+            <span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.18)"></span>
+          </button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template><template data-screen="Voice"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 20px 32px; display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px">
+      <a href="Alarm.dc.html" aria-label="알람으로 돌아가기" style="width: 48px; height: 48px; display: flex; align-items: center; font-size: 26px">‹</a>
+      <a href="Profile.dc.html" aria-label="내 프로필" style="width: 48px; height: 48px; border-radius: 24px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+      </a>
+    </div>
+
+    <div style="margin-top: 18px; display: flex; flex-direction: column; padding: 0 6px">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">음성 알림</span>
+      <span style="font-size: 44px; letter-spacing: -1px; line-height: 1.15">Voice Guide</span>
+    </div>
+
+    <div style="margin-top: 16px; display: flex; align-items: center; gap: 14px; padding: 18px 18px 18px 20px; border-radius: 26px; background: #F2F2F2">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-family: 'Noto Sans KR', sans-serif">
+        <span style="font-size: 16px">음성으로 알려주기</span>
+        <span style="font-size: 13px; color: #5E5E5E">각 공간의 시계가 준비 단계에 맞는 멘트를 말해줘요</span>
+      </div>
+      <button role="switch" aria-checked="{{master}}" aria-label="음성 알림 켜기" onClick="{{toggleMaster}}" style="width: 54px; height: 32px; padding: 0 4px; border-radius: 16px; border: none; background: {{masterTrack}}; display: flex; align-items: center; justify-content: {{masterSide}}; flex: 0 0 auto">
+        <span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.18)"></span>
+      </button>
+    </div>
+
+    <div style="opacity: {{bodyOp}}; display: flex; flex-direction: column">
+      <div style="margin-top: 30px; display: flex; align-items: baseline; gap: 10px; padding: 0 6px">
+        <span style="font-size: 26px; letter-spacing: -0.3px">Voice</span>
+        <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">목소리와 무드</span>
+      </div>
+      <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{voices}}" as="v" hint-placeholder-count="3">
+          <button onClick="{{v.pick}}" aria-pressed="{{v.sel}}" style="min-height: 112px; border: none; border-radius: 24px; background: {{v.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; color: #3E3E3E">
+            <span style="width: 44px; height: 44px; border-radius: 22px; background: {{v.dot}}; display: flex; align-items: center; justify-content: center">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#3E3E3E"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.3a8 8 0 0 1 0 11.4" stroke="#3E3E3E" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
+            </span>
+            {{v.name}}
+          </button>
+        </sc-for>
+      </div>
+      <span style="margin-top: 10px; padding: 0 6px; font-family: 'Noto Sans KR', sans-serif; font-size: 13px">{{voiceDesc}}</span>
+
+      <div style="margin-top: 16px; display: flex; align-items: center; gap: 14px; padding: 0 6px">
+        <label for="vol" style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px; flex: 0 0 auto">볼륨</label>
+        <input id="vol" type="range" min="0" max="100" step="5" value="{{volume}}" onInput="{{setVolume}}" style="flex: 1; height: 32px">
+        <span style="width: 36px; text-align: right; font-size: 14px">{{volume}}</span>
+      </div>
+
+      <div style="margin-top: 30px; display: flex; align-items: baseline; gap: 10px; padding: 0 6px">
+        <span style="font-size: 26px; letter-spacing: -0.3px">Scenario</span>
+        <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">공간별 큐레이션</span>
+      </div>
+      <div role="tablist" aria-label="준비 단계" style="margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+          <button role="tab" aria-selected="{{s.sel}}" onClick="{{s.pick}}" style="min-height: 96px; border: none; border-radius: 22px; background: {{s.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #3E3E3E; opacity: {{s.op}}">
+            <img src="{{s.img}}" alt="" style="width: 54px; height: 54px">
+            {{s.short}}
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="margin-top: 18px; display: flex; align-items: center; gap: 12px; padding: 0 6px">
+        <span style="display: flex; flex-direction: column; flex: 1">
+          <span style="font-size: 22px; letter-spacing: -0.3px">{{cur.title}}</span>
+          <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">STEP {{cur.n}} · {{cur.ko}} 음성</span>
+        </span>
+        <button role="switch" aria-checked="{{cur.on}}" aria-label="{{cur.title}} 음성 켜기" onClick="{{cur.toggle}}" style="width: 54px; height: 32px; padding: 0 4px; border-radius: 16px; border: none; background: {{cur.track}}; display: flex; align-items: center; justify-content: {{cur.side}}; flex: 0 0 auto">
+          <span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.18)"></span>
+        </button>
+      </div>
+
+      <div role="radiogroup" aria-label="시나리오 선택" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px; opacity: {{cur.op}}">
+        <sc-for list="{{scenarios}}" as="sc" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{sc.sel}}" onClick="{{sc.pick}}" style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: none; border-radius: 22px; background: {{sc.bg}}; text-align: left; font-family: 'Noto Sans KR', sans-serif; color: #3E3E3E">
+            <span style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid {{sc.ring}}; background: #FFFEFC; display: flex; align-items: center; justify-content: center; flex: 0 0 auto">
+              <span style="width: 10px; height: 10px; border-radius: 5px; background: {{sc.dot}}"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 15px">{{sc.name}}</span>
+              <span style="font-size: 12px; color: #4A4A4A">{{sc.desc}}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="margin-top: 22px; display: flex; align-items: baseline; gap: 10px; padding: 0 6px">
+        <span style="font-size: 20px; letter-spacing: -0.3px">Message</span>
+        <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">눌러서 미리 듣기</span>
+      </div>
+      <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px; opacity: {{cur.op}}">
+        <sc-for list="{{messages}}" as="m" hint-placeholder-count="4">
+          <div style="border-radius: 22px; background: #F2F2F2; padding: 14px 12px 8px 18px; display: flex; flex-direction: column">
+            <sc-if value="{{m.hasTime}}" hint-placeholder-val="{{ true }}">
+              <span style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px">
+                <span style="font-size: 16px">{{m.time}}</span>
+                <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; color: #5E5E5E">{{m.slot}}</span>
+              </span>
+            </sc-if>
+            <sc-for list="{{m.lines}}" as="ln" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 10px; min-height: 52px">
+                <span style="flex: 1; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; line-height: 1.5">“{{ln.text}}”</span>
+                <button aria-label="{{ln.aria}}" onClick="{{ln.play}}" style="width: 44px; height: 44px; flex: 0 0 auto; border: none; border-radius: 22px; background: {{ln.btnBg}}; display: flex; align-items: center; justify-content: center">
+                  <sc-if value="{{ln.idle}}" hint-placeholder-val="{{ true }}">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#3E3E3E"><path d="M7 4.5v15l12.5-7.5z"></path></svg>
+                  </sc-if>
+                  <sc-if value="{{ln.playing}}" hint-placeholder-val="{{ false }}">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#3E3E3E"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+                  </sc-if>
+                </button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template><template data-screen="Profile"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFEFC; font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif; color: #3E3E3E; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 54px 24px 32px; display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" aria-label="홈으로"><img src="app-logo.webp" alt="READY GO!" style="width: 58px; height: 42px; object-fit: contain; display: block"></a>
+    </div>
+
+    <div style="margin-top: 26px; display: flex; flex-direction: column">
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">내 프로필</span>
+      <span style="font-size: 44px; letter-spacing: -1px; line-height: 1.15">Profile</span>
+    </div>
+
+    <div style="margin-top: 22px; display: flex; align-items: center; gap: 18px">
+      <div style="position: relative; width: 96px; height: 96px; flex: 0 0 auto">
+        <span style="width: 96px; height: 96px; border-radius: 48px; background: #EAE7E2; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="#8A847C"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"></path></svg>
+        </span>
+        <button aria-label="프로필 사진 바꾸기" style="position: absolute; right: -4px; bottom: -4px; width: 38px; height: 38px; border-radius: 19px; border: 3px solid #FFFEFC; background: #AEE8E1; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#3E3E3E"><path d="M4 17.5V20h2.5L17 9.5 14.5 7zM19.7 6.8a1 1 0 0 0 0-1.4l-1.1-1.1a1 1 0 0 0-1.4 0l-1.2 1.2 2.5 2.5z"></path></svg>
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; font-family: 'Noto Sans KR', sans-serif">
+        <span style="font-size: 24px">[이름]</span>
+        <span style="font-size: 13px">READY GO!와 함께한 지 [00]일</span>
+        <a href="Routines.dc.html" style="font-size: 13px; min-height: 28px; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: #5FC9BC"></span>DAILY ROUTINE 사용 중 ›</a>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <div style="border-radius: 24px; background: #F5F5B4; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">정시 출발</span>
+        <span style="font-size: 32px; line-height: 1">[0]<span style="font-size: 14px"> / 5</span></span>
+      </div>
+      <div style="border-radius: 24px; background: #82CCE3; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">준비 시간</span>
+        <span style="font-size: 32px; line-height: 1">85<span style="font-size: 14px">분</span></span>
+      </div>
+      <div style="border-radius: 24px; background: #F3A9BF; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px">연속 기록</span>
+        <span style="font-size: 32px; line-height: 1">[0]<span style="font-size: 14px">일</span></span>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; display: flex; align-items: baseline; gap: 10px">
+      <span style="font-size: 26px; letter-spacing: -0.3px">My Space</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">내 준비 공간</span>
+    </div>
+    <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center">
+      <a href="Stage.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="app-bed.webp" alt="" style="width: 70px; height: 70px"><span style="font-size: 12px">BED</span><span style="font-size: 12px; color: #5E5E5E">15분</span></a>
+      <a href="Stage2.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="app-bath.webp" alt="" style="width: 70px; height: 70px"><span style="font-size: 12px">BATH</span><span style="font-size: 12px; color: #5E5E5E">45분</span></a>
+      <a href="Stage3.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="app-vanity.webp" alt="" style="width: 70px; height: 70px"><span style="font-size: 12px">VANITY</span><span style="font-size: 12px; color: #5E5E5E">20분</span></a>
+      <a href="Stage4.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px"><img src="app-entry.webp" alt="" style="width: 70px; height: 70px"><span style="font-size: 12px">ENTRY</span><span style="font-size: 12px; color: #5E5E5E">5분</span></a>
+    </div>
+
+    <div style="margin-top: 30px; display: flex; align-items: baseline; gap: 10px">
+      <span style="font-size: 26px; letter-spacing: -0.3px">Setting</span>
+      <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 13px">설정</span>
+    </div>
+    <div style="margin-top: 10px; border-radius: 26px; background: #F2F2F2; padding: 4px 18px; display: flex; flex-direction: column; font-family: 'Noto Sans KR', sans-serif; font-size: 15px">
+      <a href="Setup.dc.html" style="display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid #E4E4E4"><span style="flex: 1">외출 목적지</span><span style="font-size: 13px; color: #5E5E5E">[목적지 주소]</span><span aria-hidden="true" style="margin-left: 10px">›</span></a>
+      <button style="display: flex; align-items: center; min-height: 56px; padding: 0; border: none; border-bottom: 1px solid #E4E4E4; background: none; font-family: inherit; font-size: 15px; color: #3E3E3E; text-align: left"><span style="flex: 1">날씨 지역</span><span style="font-size: 13px; color: #5E5E5E">[현재 위치]</span><span aria-hidden="true" style="margin-left: 10px">›</span></button>
+      <a href="Alarm.dc.html" style="display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid #E4E4E4"><span style="flex: 1">알람 설정</span><span aria-hidden="true">›</span></a>
+      <a href="Routines.dc.html" style="display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid #E4E4E4"><span style="flex: 1">루틴 보관함</span><span aria-hidden="true">›</span></a>
+      <button style="display: flex; align-items: center; min-height: 56px; padding: 0; border: none; background: none; font-family: inherit; font-size: 15px; color: #3E3E3E; text-align: left"><span style="flex: 1">도움말 · 문의</span><span aria-hidden="true">›</span></button>
+    </div>
+    <a href="Splash.dc.html" style="margin-top: 12px; align-self: center; min-height: 44px; display: flex; align-items: center; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; color: #5E5E5E">로그아웃</a>
+  </div>
+
+  <nav style="flex: 0 0 auto; height: 88px; box-sizing: border-box; padding: 10px 18px 24px; background: #F6F6F7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center">
+    <a href="Main.dc.html" aria-label="홈" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3z"></path></svg></a>
+    <a href="Setup.dc.html" aria-label="시간 설정" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v5l3 3" stroke="#F6F6F7" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg></a>
+    <a href="Routines.dc.html" aria-label="루틴 보관함" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"></rect><rect x="3" y="10.5" width="18" height="3" rx="1.5"></rect><rect x="3" y="16" width="18" height="3" rx="1.5"></rect></svg></a>
+    <a href="Alarm.dc.html" aria-label="알림" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #8A8A8A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v4.5L4 16v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm0 20a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"></path></svg></a>
+    <a href="Profile.dc.html" aria-label="내 정보" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #4A4A4A"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.5 21c0-4.5 3.8-7 8.5-7s8.5 2.5 8.5 7z"></path></svg></a>
+  </nav>
+</div></template></div>
+<script>
+{
+window.DCAPP={S:{}};
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(p){const v=typeof p==='function'?p(this.state):p;Object.assign(this.state,v||{});DCAPP.schedule()}}
+
+DCAPP.S["Splash"]=(function(){
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+
+return Component;})();
+DCAPP.S["Main"]=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { onlyDone: false, day: 23, slide: 0, dragging: false, left: false };
+    this.startX = 0;
+    this.justSlid = false;
+  }
+  fmt(m) {
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+  renderVals() {
+    const TODAY = 23;
+    const day = this.state.day;
+    const MAX = 216;
+    const { slide, dragging, left } = this.state;
+    let now = day < TODAY ? 24 * 60 : day > TODAY ? 0 : 8 * 60 + 41;
+    if (left && day === TODAY) now = 9 * 60;
+    const hrefs = ['Stage.dc.html', 'Stage2.dc.html', 'Stage3.dc.html', 'Stage4.dc.html'];
+    const wd = (d) => ['일', '월', '화', '수', '목', '금', '토'][((d - TODAY + 5) % 7 + 7) % 7];
+    const setDay = (d) => this.setState({ day: Math.max(1, Math.min(31, d)) });
+    const center = Math.max(3, Math.min(29, day));
+    const days = [];
+    for (let d = center - 2; d <= center + 2; d++) {
+      days.push({
+        label: String(d).padStart(2, '0') + ' ' + wd(d) + '요일',
+        sel: d === day,
+        weight: d === day ? 500 : 400,
+        dot: d === day ? '#AEE8E1' : 'transparent',
+        pick: () => setDay(d)
+      });
+    }
+    const stages = [
+      { cardTitle: 'BED\nTIME', name: '침실 공간', bg: '#F5F5B4', chip: '#EAE79A', tl: '#F5F5B4', img: 'app-bed.webp',
+        steps: [['알람 끄고 일어나기', 3], ['물 한 잔', 2], ['이불 정리', 5], ['가벼운 스트레칭', 5]] },
+      { cardTitle: 'BATH\nTIME', name: '욕실 공간', bg: '#82CCE3', chip: '#6CB9CC', tl: '#9ED7E9', img: 'app-bath.webp',
+        steps: [['양치', 5], ['세안', 10], ['샤워', 20], ['머리 말리기', 10]] },
+      { cardTitle: 'VANITY\nTIME', name: '스타일링 공간', bg: '#F3A9BF', chip: '#E98AA8', tl: '#F3A9BF', img: 'app-vanity.webp',
+        steps: [['스킨케어', 5], ['옷 입기', 8], ['머리 손질', 5], ['액세서리 · 향수', 2]] },
+      { cardTitle: 'ENTRY\nTIME', name: '현관 공간', bg: '#F4D77E', chip: '#E9C25A', tl: '#F4D77E', img: 'app-entry.webp',
+        steps: [['소지품 확인', 3], ['신발 신기', 2]] }
+    ];
+    let t = 7 * 60 + 35;
+    const built = stages.map((s, i) => {
+      const start = t;
+      const steps = s.steps.map(([label, dur]) => {
+        const st = t; t += dur;
+        const done = t <= now;
+        return { time: this.fmt(st), label, dur, now: st <= now && now < t, deco: done ? 'line-through' : 'none' };
+      });
+      const end = t;
+      const min = end - start;
+      const done = end <= now;
+      const active = start <= now && now < end;
+      const progress = done ? 100 : active ? Math.round(((now - start) / min) * 100) : 0;
+      return {
+        ...s, steps, min, done, href: hrefs[i],
+        start: this.fmt(start), range: this.fmt(start) + ' ~ ' + this.fmt(end),
+        status: done ? '완료' : active ? (end - now) + '분 남음' : '예정',
+        progress: progress + '%'
+      };
+    });
+    const only = this.state.onlyDone;
+    const cards = built.map((s) => ({ title: s.cardTitle, href: s.href, min: s.min, bg: s.bg, chip: s.chip, img: s.img, progress: s.progress }));
+    return {
+      cards,
+      days,
+      dateLabel: '2026. 10. ' + String(day).padStart(2, '0'),
+      pillLabel: day === TODAY ? 'Today' : day < TODAY ? '지난날' : '예정',
+      prevDay: () => setDay(day - 1),
+      nextDay: () => setDay(day + 1),
+      goToday: () => setDay(TODAY),
+      timeline: only ? built.filter((s) => s.done) : built,
+      showLeave: !only,
+      onlyDone: only,
+      left, notLeft: !left,
+      knobX: slide + 'px',
+      fillW: (slide + 68) + 'px',
+      knobAnim: dragging ? 'none' : 'transform .28s ease',
+      fillAnim: dragging ? 'none' : 'width .28s ease',
+      hintOp: left ? 0 : Math.max(0, 1 - slide / (MAX * 0.6)),
+      imgOp: left ? 0 : Math.max(0, 1 - slide / MAX),
+      knobLabel: left ? '출발 완료됨, 누르면 되돌리기' : '밀어서 현관 출발 완료',
+      slideDown: (e) => {
+        if (left) return;
+        this.startX = e.clientX - slide;
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+        this.setState({ dragging: true });
+      },
+      slideMove: (e) => {
+        if (!this.state.dragging) return;
+        const x = Math.max(0, Math.min(MAX, e.clientX - this.startX));
+        this.setState({ slide: x });
+      },
+      slideUp: () => {
+        if (!this.state.dragging) return;
+        if (this.state.slide > MAX * 0.85) {
+          this.justSlid = true;
+          this.setState({ dragging: false, slide: MAX, left: true });
+        } else {
+          this.setState({ dragging: false, slide: 0 });
+        }
+      },
+      slideKey: (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.setState(left ? { left: false, slide: 0 } : { left: true, slide: MAX });
+        }
+      },
+      slideClick: () => {
+        if (this.justSlid) { this.justSlid = false; return; }
+        if (left) this.setState({ left: false, slide: 0 });
+      },
+      doneDot: only ? '#5FC9BC' : '#C9D9D7',
+      toggleDone: () => this.setState({ onlyDone: !only })
+    };
+  }
+}
+
+return Component;})();
+DCAPP.S["Setup"]=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { wake: 7 * 60 + 35, out: 9 * 60 };
+  }
+  hm(m) {
+    const t = ((m % 1440) + 1440) % 1440;
+    let h = Math.floor(t / 60) % 12;
+    if (h === 0) h = 12;
+    return String(h).padStart(2, '0') + ' : ' + String(t % 60).padStart(2, '0');
+  }
+  ap(m) {
+    const t = ((m % 1440) + 1440) % 1440;
+    return t < 720 ? 'AM' : 'PM';
+  }
+  short(m) {
+    const t = ((m % 1440) + 1440) % 1440;
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  }
+  setTimes(wake, out) {
+    if (out - wake < 20) return;
+    this.setState({ wake, out });
+  }
+  renderVals() {
+    const base = [
+      { key: 'bed', href: 'Stage.dc.html', alt: 'BED TIME 기상', min: 15, img: 'app-bed.webp' },
+      { key: 'bath', href: 'Stage2.dc.html', alt: 'BATH TIME 욕실', min: 45, img: 'app-bath.webp' },
+      { key: 'vanity', href: 'Stage3.dc.html', alt: 'VANITY TIME 스타일링', min: 20, img: 'app-vanity.webp' },
+      { key: 'entry', href: 'Stage4.dc.html', alt: 'ENTRY TIME 출발', min: 5, img: 'app-entry.webp' }
+    ];
+    const baseTotal = base.reduce((a, s) => a + s.min, 0);
+    const { wake, out } = this.state;
+    const win = out - wake;
+    let used = 0;
+    const stages = base.map((s, i) => {
+      const m = i === base.length - 1 ? win - used : Math.max(1, Math.round((s.min * win) / baseTotal));
+      used += m;
+      return { ...s, min: m };
+    });
+    let t = wake;
+    const starts = {};
+    stages.forEach((s) => { starts[s.key] = this.short(t); t += s.min; });
+    const order = ['bed', 'vanity', 'bath', 'entry'];
+    const tiles = order.map((k) => {
+      const s = stages.find((x) => x.key === k);
+      return { img: s.img, href: s.href, alt: s.alt, min: s.min, start: starts[k] };
+    });
+    const diff = win - baseTotal;
+    const note = diff === 0
+      ? '기본 루틴과 딱 맞아요'
+      : diff > 0
+        ? '기본보다 ' + diff + '분 여유 · 단계마다 고르게 늘렸어요'
+        : '기본보다 ' + (-diff) + '분 짧아요 · 단계마다 줄였어요';
+    return {
+      tiles, note, window: win,
+      noteBg: diff < 0 ? '#F8C9D7' : '#F2F2F2',
+      wakeHM: this.hm(wake), wakeAP: this.ap(wake),
+      outHM: this.hm(out), outAP: this.ap(out),
+      wakeEarlier: () => this.setTimes(wake - 5, out),
+      wakeLater: () => this.setTimes(wake + 5, out),
+      outEarlier: () => this.setTimes(wake, out - 5),
+      outLater: () => this.setTimes(wake, out + 5)
+    };
+  }
+}
+
+return Component;})();
+DCAPP.S["Routines"]=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      filter: 'all',
+      openId: 'daily',
+      activeId: 'daily',
+      added: 0,
+      list: [
+        { id: 'daily', title: 'DAILY\nROUTINE', name: '데일리 출근 루틴', tag: '평일', cat: 'weekday', wake: 455, mins: [15, 45, 20, 5], bg: '#82CCE3', chip: '#6CB9CC', img: 'app-bath.webp' },
+        { id: 'quick', title: 'QUICK\nROUTINE', name: '늦잠 잔 날 스피드 루틴', tag: '급할 때', cat: 'rush', wake: 510, mins: [3, 15, 9, 3], bg: '#F4D77E', chip: '#E9C25A', img: 'app-entry.webp' },
+        { id: 'weekend', title: 'SLOW\nWEEKEND', name: '주말 여유 루틴', tag: '주말', cat: 'weekend', wake: 570, mins: [30, 60, 45, 15], bg: '#F5F5B4', chip: '#EAE79A', img: 'app-bed.webp' },
+        { id: 'date', title: 'DATE\nDAY', name: '약속 있는 날 루틴', tag: '주말', cat: 'weekend', wake: 600, mins: [15, 50, 70, 15], bg: '#F3A9BF', chip: '#E98AA8', img: 'app-vanity.webp' }
+      ]
+    };
+  }
+  fmt(m) {
+    const t = ((m % 1440) + 1440) % 1440;
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  }
+  renderVals() {
+    const base = [
+      { title: 'BED TIME', href: 'Stage.dc.html', img: 'app-bed.webp' },
+      { title: 'BATH TIME', href: 'Stage2.dc.html', img: 'app-bath.webp' },
+      { title: 'VANITY TIME', href: 'Stage3.dc.html', img: 'app-vanity.webp' },
+      { title: 'ENTRY TIME', href: 'Stage4.dc.html', img: 'app-entry.webp' }
+    ];
+    const { filter, openId, activeId, list } = this.state;
+    const build = (r) => {
+      let t = r.wake;
+      const stages = base.map((b, i) => {
+        const s = t; t += r.mins[i];
+        return { ...b, min: r.mins[i], range: this.fmt(s) + ' ~ ' + this.fmt(t) };
+      });
+      const total = r.mins.reduce((a, b) => a + b, 0);
+      const open = r.id === openId;
+      const isActive = r.id === activeId;
+      return {
+        ...r, stages, total, open, isActive,
+        flat: r.title.replace('\n', ' '),
+        wake: this.fmt(r.wake), out: this.fmt(r.wake + total),
+        applyLabel: isActive ? '오늘 적용 중' : '이 루틴으로 오늘 준비하기',
+        applyBg: isActive ? '#AEE8E1' : '#FFFEFC',
+        toggle: () => this.setState({ openId: open ? null : r.id }),
+        apply: () => this.setState({ activeId: r.id })
+      };
+    };
+    const all = list.map(build);
+    const shown = filter === 'all' ? all : all.filter((r) => r.cat === filter);
+    const opts = [['all', '전체'], ['weekday', '평일'], ['weekend', '주말'], ['rush', '급할 때'], ['mine', '내 루틴']];
+    const filters = opts.map(([id, label]) => ({
+      label, sel: id === filter,
+      weight: id === filter ? 500 : 400,
+      dot: id === filter ? '#AEE8E1' : 'transparent',
+      pick: () => this.setState({ filter: id })
+    }));
+    const active = all.find((r) => r.id === activeId) || all[0];
+    return {
+      routines: shown,
+      filters,
+      active,
+      empty: shown.length === 0,
+      addRoutine: () => {
+        const n = this.state.added + 1;
+        const id = 'mine' + n;
+        const item = { id, title: 'MY\nROUTINE ' + n, name: '나만의 루틴 ' + n, tag: '내 루틴', cat: 'mine', wake: 455, mins: [15, 45, 20, 5], bg: '#D9F3EF', chip: '#AEE8E1', img: 'app-bath.webp' };
+        this.setState({ list: list.concat([item]), added: n, openId: id, filter: 'all' });
+      }
+    };
+  }
+}
+
+return Component;})();
+DCAPP.S["Stage"]=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { 0: true, 1: true, 2: true, 3: true } };
+  }
+  hm(m) {
+    let h = Math.floor(m / 60) % 12;
+    if (h === 0) h = 12;
+    return String(h).padStart(2, '0') + ' : ' + String(m % 60).padStart(2, '0');
+  }
+  renderVals() {
+    const IDX = 0;
+    const stages = [
+      { title: 'BED TIME', ko: '기상 시간', start: 455, end: 470, color: '#F5F5B4', dark: '#E3DE7E', href: 'Stage.dc.html', img: 'app-bed.webp', items: ['알람 끄고 일어나기', '물 한 잔', '이불 정리', '가벼운 스트레칭'] },
+      { title: 'BATH TIME', ko: '욕실 시간', start: 470, end: 515, color: '#BFE6F1', dark: '#82CCE3', href: 'Stage2.dc.html', img: 'app-bath.webp', items: ['양치', '세안', '샤워', '머리 말리기'] },
+      { title: 'VANITY TIME', ko: '스타일링 시간', start: 515, end: 535, color: '#F8C9D7', dark: '#F3A9BF', href: 'Stage3.dc.html', img: 'app-vanity.webp', items: ['스킨케어', '옷 입기', '머리 손질', '액세서리 · 향수'] },
+      { title: 'ENTRY TIME', ko: '출발 시간', start: 535, end: 540, color: '#F8E3A0', dark: '#F4D77E', href: 'Stage4.dc.html', img: 'app-entry.webp', items: ['신발', '열쇠', '이어폰', '모자', '우산 (비 예보)'] }
+    ];
+    const cur = stages[IDX];
+    const s = Object.assign({}, cur, {
+      startHM: this.hm(cur.start), startAP: cur.start < 720 ? 'AM' : 'PM',
+      endHM: this.hm(cur.end), endAP: cur.end < 720 ? 'AM' : 'PM'
+    });
+    const on = this.state.on;
+    const items = cur.items.map((label, i) => {
+      const v = !!on[i];
+      return {
+        label, on: v, off: !v,
+        fill: cur.dark,
+        text: v ? '#6E6E6E' : '#3E3E3E',
+        deco: v ? 'line-through' : 'none',
+        pick: () => { const n = Object.assign({}, on); n[i] = !v; this.setState({ on: n }); }
+      };
+    });
+    const tabs = stages.map((x, i) => ({
+      label: (i + 1) + '번째 시계 ' + x.title, href: x.href,
+      current: i === IDX ? 'page' : 'false',
+      w: i === IDX ? '28px' : '10px',
+      fill: i === IDX ? x.dark : '#DADADA'
+    }));
+    const prev = IDX > 0 ? stages[IDX - 1] : null;
+    const next = IDX < stages.length - 1 ? stages[IDX + 1] : null;
+    return {
+      s, tabs, items, itemCount: items.length, doneCount: items.filter((x) => x.on).length,
+      prevHref: prev ? prev.href : 'Setup.dc.html',
+      prevLabel: prev ? '‹ ' + prev.title : '‹ 시간 설정',
+      nextHref: next ? next.href : 'Main.dc.html',
+      nextLabel: next ? next.title + ' ›' : '외출 준비 완료 ›',
+      nextBg: next ? next.color : '#AEE8E1'
+    };
+  }
+}
+
+return Component;})();
+DCAPP.S["Stage2"]=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { 0: true, 1: true, 2: true, 3: true } };
+  }
+  hm(m) {
+    let h = Math.floor(m / 60) % 12;
+    if (h === 0) h = 12;
+    return String(h).padStart(2, '0') + ' : ' + String(m % 60).padStart(2, '0');
+  }
+  renderVals() {
+    const IDX = 1;
+    const stages = [
+      { title: 'BED TIME', ko: '기상 시간', start: 455, end: 470, color: '#F5F5B4', dark: '#E3DE7E', href: 'Stage.dc.html', img: 'app-bed.webp', items: ['알람 끄고 일어나기', '물 한 잔', '이불 정리', '가벼운 스트레칭'] },
+      { title: 'BATH TIME', ko: '욕실 시간', start: 470, end: 515, color: '#BFE6F1', dark: '#82CCE3', href: 'Stage2.dc.html', img: 'app-bath.webp', items: ['양치', '세안', '샤워', '머리 말리기'] },
+      { title: 'VANITY TIME', ko: '스타일링 시간', start: 515, end: 535, color: '#F8C9D7', dark: '#F3A9BF', href: 'Stage3.dc.html', img: 'app-vanity.webp', items: ['스킨케어', '옷 입기', '머리 손질', '액세서리 · 향수'] },
+      { title: 'ENTRY TIME', ko: '출발 시간', start: 535, end: 540, color: '#F8E3A0', dark: '#F4D77E', href: 'Stage4.dc.html', img: 'app-entry.webp', items: ['신발', '열쇠', '이어폰', '모자', '우산 (비 예보)'] }
+    ];
+    const cur = stages[IDX];
+    const s = Object.assign({}, cur, {
+      startHM: this.hm(cur.start), startAP: cur.start < 720 ? 'AM' : 'PM',
+      endHM: this.hm(cur.end), endAP: cur.end < 720 ? 'AM' : 'PM'
+    });
+    const on = this.state.on;
+    const items = cur.items.map((label, i) => {
+      const v = !!on[i];
+      return {
+        label, on: v, off: !v,
+        fill: cur.dark,
+        text: v ? '#6E6E6E' : '#3E3E3E',
+        deco: v ? 'line-through' : 'none',
+        pick: () => { const n = Object.assign({}, on); n[i] = !v; this.setState({ on: n }); }
+      };
+    });
+    const tabs = stages.map((x, i) => ({
+      label: (i + 1) + '번째 시계 ' + x.title, href: x.href,
+      current: i === IDX ? 'page' : 'false',
+      w: i === IDX ? '28px' : '10px',
+      fill: i === IDX ? x.dark : '#DADADA'
+    }));
+    const prev = IDX > 0 ? stages[IDX - 1] : null;
+    const next = IDX < stages.length - 1 ? stages[IDX + 1] : null;
+    return {
+      s, tabs, items, itemCount: items.length, doneCount: items.filter((x) => x.on).length,
+      prevHref: prev ? prev.href : 'Setup.dc.html',
+      prevLabel: prev ? '‹ ' + prev.title : '‹ 시간 설정',
+      nextHref: next ? next.href : 'Main.dc.html',
+      nextLabel: next ? next.title + ' ›' : '외출 준비 완료 ›',
+      nextBg: next ? next.color : '#AEE8E1'
+    };
+  }
+}
+
+return Component;})();
+DCAPP.S["Stage3"]=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { 0: true, 1: true } };
+  }
+  hm(m) {
+    let h = Math.floor(m / 60) % 12;
+    if (h === 0) h = 12;
+    return String(h).padStart(2, '0') + ' : ' + String(m % 60).padStart(2, '0');
+  }
+  renderVals() {
+    const IDX = 2;
+    const stages = [
+      { title: 'BED TIME', ko: '기상 시간', start: 455, end: 470, color: '#F5F5B4', dark: '#E3DE7E', href: 'Stage.dc.html', img: 'app-bed.webp', items: ['알람 끄고 일어나기', '물 한 잔', '이불 정리', '가벼운 스트레칭'] },
+      { title: 'BATH TIME', ko: '욕실 시간', start: 470, end: 515, color: '#BFE6F1', dark: '#82CCE3', href: 'Stage2.dc.html', img: 'app-bath.webp', items: ['양치', '세안', '샤워', '머리 말리기'] },
+      { title: 'VANITY TIME', ko: '스타일링 시간', start: 515, end: 535, color: '#F8C9D7', dark: '#F3A9BF', href: 'Stage3.dc.html', img: 'app-vanity.webp', items: ['스킨케어', '옷 입기', '머리 손질', '액세서리 · 향수'] },
+      { title: 'ENTRY TIME', ko: '출발 시간', start: 535, end: 540, color: '#F8E3A0', dark: '#F4D77E', href: 'Stage4.dc.html', img: 'app-entry.webp', items: ['신발', '열쇠', '이어폰', '모자', '우산 (비 예보)'] }
+    ];
+    const cur = stages[IDX];
+    const s = Object.assign({}, cur, {
+      startHM: this.hm(cur.start), startAP: cur.start < 720 ? 'AM' : 'PM',
+      endHM: this.hm(cur.end), endAP: cur.end < 720 ? 'AM' : 'PM'
+    });
+    const on = this.state.on;
+    const items = cur.items.map((label, i) => {
+      const v = !!on[i];
+      return {
+        label, on: v, off: !v,
+        fill: cur.dark,
+        text: v ? '#6E6E6E' : '#3E3E3E',
+        deco: v ? 'line-through' : 'none',
+        pick: () => { const n = Object.assign({}, on); n[i] = !v; this.setState({ on: n }); }
+      };
+    });
+    const tabs = stages.map((x, i) => ({
+      label: (i + 1) + '번째 시계 ' + x.title, href: x.href,
+      current: i === IDX ? 'page' : 'false',
+      w: i === IDX ? '28px' : '10px',
+      fill: i === IDX ? x.dark : '#DADADA'
+    }));
+    const prev = IDX > 0 ? stages[IDX - 1] : null;
+    const next = IDX < stages.length - 1 ? stages[IDX + 1] : null;
+    return {
+      s, tabs, items, itemCount: items.length, doneCount: items.filter((x) => x.on).length,
+      prevHref: prev ? prev.href : 'Setup.dc.html',
+      prevLabel: prev ? '‹ ' + prev.title : '‹ 시간 설정',
+      nextHref: next ? next.href : 'Main.dc.html',
+      nextLabel: next ? next.title + ' ›' : '외출 준비 완료 ›',
+      nextBg: next ? next.color : '#AEE8E1'
+    };
+  }
+}
+
+return Component;})();
+DCAPP.S["Stage4"]=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: {} };
+  }
+  hm(m) {
+    let h = Math.floor(m / 60) % 12;
+    if (h === 0) h = 12;
+    return String(h).padStart(2, '0') + ' : ' + String(m % 60).padStart(2, '0');
+  }
+  renderVals() {
+    const IDX = 3;
+    const stages = [
+      { title: 'BED TIME', ko: '기상 시간', start: 455, end: 470, color: '#F5F5B4', dark: '#E3DE7E', href: 'Stage.dc.html', img: 'app-bed.webp', items: ['알람 끄고 일어나기', '물 한 잔', '이불 정리', '가벼운 스트레칭'] },
+      { title: 'BATH TIME', ko: '욕실 시간', start: 470, end: 515, color: '#BFE6F1', dark: '#82CCE3', href: 'Stage2.dc.html', img: 'app-bath.webp', items: ['양치', '세안', '샤워', '머리 말리기'] },
+      { title: 'VANITY TIME', ko: '스타일링 시간', start: 515, end: 535, color: '#F8C9D7', dark: '#F3A9BF', href: 'Stage3.dc.html', img: 'app-vanity.webp', items: ['스킨케어', '옷 입기', '머리 손질', '액세서리 · 향수'] },
+      { title: 'ENTRY TIME', ko: '출발 시간', start: 535, end: 540, color: '#F8E3A0', dark: '#F4D77E', href: 'Stage4.dc.html', img: 'app-entry.webp', items: ['신발', '열쇠', '이어폰', '모자', '우산 (비 예보)'] }
+    ];
+    const cur = stages[IDX];
+    const s = Object.assign({}, cur, {
+      startHM: this.hm(cur.start), startAP: cur.start < 720 ? 'AM' : 'PM',
+      endHM: this.hm(cur.end), endAP: cur.end < 720 ? 'AM' : 'PM'
+    });
+    const on = this.state.on;
+    const items = cur.items.map((label, i) => {
+      const v = !!on[i];
+      return {
+        label, on: v, off: !v,
+        fill: cur.dark,
+        text: v ? '#6E6E6E' : '#3E3E3E',
+        deco: v ? 'line-through' : 'none',
+        pick: () => { const n = Object.assign({}, on); n[i] = !v; this.setState({ on: n }); }
+      };
+    });
+    const tabs = stages.map((x, i) => ({
+      label: (i + 1) + '번째 시계 ' + x.title, href: x.href,
+      current: i === IDX ? 'page' : 'false',
+      w: i === IDX ? '28px' : '10px',
+      fill: i === IDX ? x.dark : '#DADADA'
+    }));
+    const prev = IDX > 0 ? stages[IDX - 1] : null;
+    const next = IDX < stages.length - 1 ? stages[IDX + 1] : null;
+    return {
+      s, tabs, items, itemCount: items.length, doneCount: items.filter((x) => x.on).length,
+      prevHref: prev ? prev.href : 'Setup.dc.html',
+      prevLabel: prev ? '‹ ' + prev.title : '‹ 시간 설정',
+      nextHref: next ? next.href : 'Main.dc.html',
+      nextLabel: next ? next.title + ' ›' : '외출 준비 완료 ›',
+      nextBg: next ? next.color : '#AEE8E1'
+    };
+  }
+}
+
+return Component;})();
+DCAPP.S["Alarm"]=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      step: 0,
+      openSlot: 0,
+      stepOn: [true, true, true, true],
+      chosen: {},
+      draft: '',
+      playing: null,
+      help: { leave5: true, rain: true, todo: false }
+    };
+  }
+  componentWillUnmount() {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  fmt(m) {
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+  hm(m) {
+    let h = Math.floor(m / 60) % 12;
+    if (h === 0) h = 12;
+    return String(h).padStart(2, '0') + ' : ' + String(m % 60).padStart(2, '0');
+  }
+  speak(id, text) {
+    try {
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      if (this.state.playing === id) { this.setState({ playing: null }); return; }
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = 0.92;
+      u.pitch = 0.95;
+      const ko = synth.getVoices().filter((v) => (v.lang || '').toLowerCase().indexOf('ko') === 0);
+      if (ko.length) u.voice = ko[0];
+      u.onend = () => { if (this.state.playing === id) this.setState({ playing: null }); };
+      u.onerror = u.onend;
+      this.setState({ playing: id });
+      synth.speak(u);
+    } catch (e) {
+      this.setState({ playing: null });
+    }
+  }
+  renderVals() {
+    const st = this.state;
+    const STEPS = [
+      { title: 'BED TIME', short: 'BED', ko: '기상 시간', start: 455, end: 470, color: '#F5F5B4', dark: '#E3DE7E', img: 'app-bed.webp',
+        daily: [
+          ['좋은 아침이에요!', '눈은 덜 떠졌겠지만, 천천히 정신부터 깨워볼까요?'],
+          ['이제 이불 밖으로 나와볼 시간!', '벌써 일어났다면 기지개 한 번 쭉 켜주세요.'],
+          ['이제 슬슬 침대랑 작별 인사 할 시간이에요!', '지금 욕실로 들어가야 여유롭게 씻을 수 있어요.'],
+          ['지금 안 일어나면 진짜 지각 위기!', '지금 이동하지 않으면 준비 시간이 빠듯해질 수 있어요.']
+        ],
+        alts: [
+          { name: '주말 외출 시나리오', lines: ['오늘은 어떤 분위기로 외출하고 싶으신가요?', '오늘의 기분에 어울리는 옷을 골라보세요.'] },
+          { name: '레벨업 시나리오', lines: ['나를 위한 작은 성취들로 오늘 하루를 알차게 채워봐요.', '누가 시켜서 하는 일 말고, 진짜 내가 몰입하고 싶었던 목표에 집중해 봐요.'] }
+        ] },
+      { title: 'BATH TIME', short: 'BATH', ko: '욕실 시간', start: 470, end: 515, color: '#BFE6F1', dark: '#82CCE3', img: 'app-bath.webp',
+        daily: [
+          ['자, 이제 양치부터 시작해 볼까요?', '슬슬 폼클렌징 짜고 세수 할 타이밍!'],
+          ['지금 샤워 하고 있겠죠?', '오늘 어떤 분위기로 나가야 좋을까요? 어떤 옷 입을지 생각했나요?'],
+          ['슬슬 물 끄고 나올 시간이에요!', '앗, 여기서 시간 더 쓰면 이따 머리 말릴 시간 부족해져요!'],
+          ['이제 그만 깨끗해져도 돼요! 당장 수건 두르고 다음 단계로 넘어갑시다.']
+        ],
+        alts: [
+          { name: '피로 푸는 날 시나리오', lines: ['밤새 굳어있던 몸을 기분 좋게 깨우며 오늘 하루를 준비해봐요.', '여유로운 바디케어로 잠든 몸을 먼저 깨우고, 산뜻하게 출발해요!'] },
+          { name: '10분 컷 퀵 샤워 시나리오', lines: ['딴생각은 금물! 지금 아주 잘하고 있어요. 이 페이스 그대로 유지해요.', '남은 시간은 5분! 충분히 할 수 있어요. 거품은 빠르게 헹궈낼까요?'] }
+        ] },
+      { title: 'VANITY TIME', short: 'VANITY', ko: '스타일링 시간', start: 515, end: 535, color: '#F8C9D7', dark: '#F3A9BF', img: 'app-vanity.webp',
+        daily: [
+          ['아까 샤워하면서 고민했던 그 옷, 지금 입고 있나요?', '향수나 액세서리 같은 디테일도 슬슬 마무리 해 볼까요?'],
+          ['이제 옷 다 입고 거울 앞에 앉았겠죠?', '오늘은 어떤 분위기의 메이크업을 할까요?'],
+          ['메이크업을 거의 마쳐야 할 시간이에요.', '이제 머리 만지기 시작해야 스프레이까지 뿌릴 수 있어요.'],
+          ['거울은 이제 그만 봐도 충분히 완벽해요! 더 건드리면 늦어요!', '이제 거울 속 나와 작별 인사 할 시간! 1분 뒤에는 무조건 현관문 손잡이를 잡고 있어야 해요.']
+        ],
+        alts: [
+          { name: '풀세팅 하는 날 시나리오', lines: ['오늘 약속의 주인공은 바로 나! 어떤 스타일로 시선을 사로잡을까요?', '머리부터 발끝까지 완벽하게, 오늘 분위기에 찰떡인 스타일링을 시작해요.'] },
+          { name: '미니멀 외출 시나리오', lines: ['옷장 앞에서의 고민은 패스! 가장 편안하고 익숙한 옷으로 쓱 입고 나가요.', '가벼운 외출이니까 준비도 가볍고 빠르게!'] }
+        ] },
+      { title: 'ENTRY TIME', short: 'ENTRY', ko: '출발 시간', start: 535, end: 540, color: '#F8E3A0', dark: '#F4D77E', img: 'app-entry.webp',
+        daily: [
+          ['이제 출발할 준비를 해볼까요?', '가방부터 열고 오늘 꼭 필요한 물건들을 쏙쏙 챙겨봐요!'],
+          ['제일 중요한 에어팟, 지갑, 카드 챙겼나요?', '빼놓고 나가면 하루 종일 찝찝한 것들, 지금 매의 눈으로 스캔해 봅시다!'],
+          ['외출 준비 끝! 완벽해요. 이제 진짜 출발 할 시간입니다.', '오늘 하루도 기분 좋게, 힘차게 출발해 봐요!'],
+          ['이미 조금 늦어버렸어요. 지금 뛰어가면 버스 탈 수 있어요!', '지금 시간은... 대중교통으론 무리! 얼른 택시 앱부터 켤까요?']
+        ],
+        alts: [
+          { name: '바리바리 챙겨 나가는 날 시나리오', lines: ['보조배터리, 충전기, 이어폰... 오늘 하루 든든하게 버틸 생존템들 모두 챙겼는지 싹 다 확인해 봐요!', '나가기 전에 가방 속 한 번만 더 스캔 쫙 돌려볼까요? 필수템들 꼭꼭 확인!'] },
+          { name: '지각 위기 탈출 시나리오', lines: ['다른 건 다 두고 가더라도 오늘 절대 없으면 안 되는 필수템 딱 3개만 먼저 챙겨볼까요?', '옷매무새는 이따 엘리베이터 거울로 보고, 지금은 무조건 현관 밖으로 나가는 게 목표예요!'] }
+        ] }
+    ];
+    const sw = (on) => ({ track: on ? '#7FD3C8' : '#D6D6D6', side: on ? 'flex-end' : 'flex-start' });
+    const tabs = STEPS.map((s, i) => ({
+      short: s.short, img: s.img, sel: i === st.step,
+      bg: i === st.step ? s.color : '#F2F2F2',
+      op: st.stepOn[i] ? 1 : 0.45,
+      pick: () => this.setState({ step: i, openSlot: null, draft: '' })
+    }));
+    const S = STEPS[st.step];
+    const on = st.stepOn[st.step];
+    const cur = Object.assign({
+      title: S.title, ko: S.ko, color: S.color, dark: S.dark, on,
+      hm: this.hm(S.start), ap: S.start < 720 ? 'AM' : 'PM',
+      op: on ? 1 : 0.45,
+      toggle: () => { const n = st.stepOn.slice(); n[st.step] = !on; this.setState({ stepOn: n }); }
+    }, sw(on));
+    const len = S.end - S.start;
+    const times = [S.start, S.start + Math.round(len * 0.4), S.end - 2, S.end + 3];
+    const labels = ['시작할 때', '진행 중', '다음 단계 안내', '늦어질 때'];
+    const slots = S.daily.map((lines, k) => {
+      const key = st.step + '-' + k;
+      const text = st.chosen[key] || lines[0];
+      const open = st.openSlot === k;
+      const pid = key + '-cur';
+      const playing = st.playing === pid;
+      const groups = [{ name: '데일리 시나리오', lines }].concat(S.alts).map((g, gi) => ({
+        name: g.name,
+        opts: g.lines.map((t, j) => {
+          const sel = t === text;
+          return {
+            text: t, sel,
+            bg: sel ? S.color : '#FFFEFC',
+            ring: sel ? '#3E3E3E' : '#C9C9C9',
+            dot: sel ? '#3E3E3E' : 'transparent',
+            aria: '미리 듣기: ' + t,
+            pick: () => { const c = Object.assign({}, st.chosen); c[key] = t; this.setState({ chosen: c }); },
+            play: () => this.speak(key + '-' + gi + '-' + j, t)
+          };
+        })
+      }));
+      return {
+        time: this.fmt(times[k]), label: labels[k], text, open,
+        editLabel: open ? '닫기' : '바꾸기 ›',
+        playing, idle: !playing,
+        aria: playing ? '재생 멈추기' : '미리 듣기: ' + text,
+        btnBg: playing ? S.dark : '#F2F2F2',
+        inputId: 'custom-' + key,
+        groups,
+        toggle: () => this.setState({ openSlot: open ? null : k, draft: '' }),
+        play: () => this.speak(pid, text),
+        saveCustom: () => {
+          const d = (this.state.draft || '').trim();
+          if (!d) return;
+          const c = Object.assign({}, st.chosen); c[key] = d;
+          this.setState({ chosen: c, draft: '', openSlot: null });
+        }
+      };
+    });
+    const helpSw = (k, label) => {
+      const v = !!st.help[k];
+      return Object.assign({ label, on: v, pick: () => { const n = Object.assign({}, st.help); n[k] = !v; this.setState({ help: n }); } }, sw(v));
+    };
+    const helpers = [
+      helpSw('leave5', '출발 5분 전 한 번 더 알려주기'),
+      helpSw('rain', '비 예보가 있으면 우산 알림'),
+      helpSw('todo', '할 일을 못 끝내면 알려주기')
+    ];
+    const nextIdx = st.stepOn.findIndex((x) => x);
+    const N = nextIdx >= 0 ? STEPS[nextIdx] : null;
+    return {
+      tabs, cur, slots, helpers,
+      draft: st.draft,
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      nextHM: N ? this.hm(N.start) : '-- : --',
+      nextAP: N ? (N.start < 720 ? 'AM' : 'PM') : '',
+      nextTitle: N ? N.title : '켜진 알람 없음'
+    };
+  }
+}
+
+return Component;})();
+DCAPP.S["Voice"]=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      master: true,
+      voice: 'calm',
+      volume: 70,
+      step: 0,
+      stepOn: [true, true, true, true],
+      pick: ['daily', 'daily', 'daily', 'daily'],
+      playing: null
+    };
+  }
+  componentWillUnmount() {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  fmt(m) {
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+  speak(id, text, voice) {
+    try {
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      if (this.state.playing === id) { this.setState({ playing: null }); return; }
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = voice.rate;
+      u.pitch = voice.pitch;
+      u.volume = this.state.volume / 100;
+      const ko = synth.getVoices().filter((v) => (v.lang || '').toLowerCase().indexOf('ko') === 0);
+      if (ko.length) u.voice = ko[voice.idx % ko.length];
+      u.onend = () => { if (this.state.playing === id) this.setState({ playing: null }); };
+      u.onerror = u.onend;
+      this.setState({ playing: id });
+      synth.speak(u);
+    } catch (e) {
+      this.setState({ playing: null });
+    }
+  }
+  renderVals() {
+    const st = this.state;
+    const VOICES = [
+      { id: 'calm', name: '차분한', desc: '고요한 침실처럼 낮고 부드러운 목소리예요', dot: '#BFE6F1', rate: 0.92, pitch: 0.95, idx: 0 },
+      { id: 'bright', name: '활기찬', desc: '월요일 아침에도 힘이 나는 밝은 목소리예요', dot: '#F8E3A0', rate: 1.08, pitch: 1.2, idx: 1 },
+      { id: 'warm', name: '다정한', desc: '친구가 옆에서 챙겨주는 듯한 편안한 목소리예요', dot: '#F8C9D7', rate: 1.0, pitch: 1.05, idx: 2 }
+    ];
+    const STEPS = [
+      { title: 'BED TIME', short: 'BED', ko: '침실', start: 455, end: 470, color: '#F5F5B4', dark: '#E3DE7E', img: 'app-bed.webp',
+        scenarios: [
+          { id: 'daily', name: '데일리 모닝 시나리오', desc: '가장 자주 반복되는 아침 준비를 위한 기본 시나리오',
+            slots: [
+              ['좋은 아침이에요!', '눈은 덜 떠졌겠지만, 천천히 정신부터 깨워볼까요?'],
+              ['이제 이불 밖으로 나와볼 시간!', '벌써 일어났다면 기지개 한 번 쭉 켜주세요.'],
+              ['이제 슬슬 침대랑 작별 인사 할 시간이에요!', '지금 욕실로 들어가야 여유롭게 씻을 수 있어요.'],
+              ['지금 안 일어나면 진짜 지각 위기!', '지금 이동하지 않으면 준비 시간이 빠듯해질 수 있어요.']
+            ] },
+          { id: 'weekend', name: '주말 외출 시나리오', desc: '설레는 주말 약속을 위한 여유로운 시나리오',
+            lines: ['오늘은 어떤 분위기로 외출하고 싶으신가요?', '오늘의 기분에 어울리는 옷을 골라보세요.'] },
+          { id: 'levelup', name: '레벨업 시나리오', desc: '온전히 나의 성장에 집중하도록 응원하는 시나리오',
+            lines: ['나를 위한 작은 성취들로 오늘 하루를 알차게 채워봐요.', '누가 시켜서 하는 일 말고, 진짜 내가 몰입하고 싶었던 목표에 집중해 봐요.'] }
+        ] },
+      { title: 'BATH TIME', short: 'BATH', ko: '욕실', start: 470, end: 515, color: '#BFE6F1', dark: '#82CCE3', img: 'app-bath.webp',
+        scenarios: [
+          { id: 'daily', name: '데일리 샤워 시나리오', desc: '세안, 양치처럼 매일 반복되는 흐름을 이어주는 시나리오',
+            slots: [
+              ['자, 이제 양치부터 시작해 볼까요?', '슬슬 폼클렌징 짜고 세수 할 타이밍!'],
+              ['지금 샤워 하고 있겠죠?', '오늘 어떤 분위기로 나가야 좋을까요? 어떤 옷 입을지 생각했나요?'],
+              ['슬슬 물 끄고 나올 시간이에요!', '앗, 여기서 시간 더 쓰면 이따 머리 말릴 시간 부족해져요!'],
+              ['이제 그만 깨끗해져도 돼요! 당장 수건 두르고 다음 단계로 넘어갑시다.']
+            ] },
+          { id: 'relax', name: '피로 푸는 날 시나리오', desc: '따뜻한 물로 온전히 나를 돌보는 시나리오',
+            lines: ['밤새 굳어있던 몸을 기분 좋게 깨우며 오늘 하루를 준비해봐요.', '여유로운 바디케어로 잠든 몸을 먼저 깨우고, 산뜻하게 출발해요!'] },
+          { id: 'quick', name: '10분 컷 퀵 샤워 시나리오', desc: '지각 위기를 넘겨줄 가장 빠른 샤워 시나리오',
+            lines: ['딴생각은 금물! 지금 아주 잘하고 있어요. 이 페이스 그대로 유지해요.', '남은 시간은 5분! 충분히 할 수 있어요. 거품은 빠르게 헹궈낼까요?'] }
+        ] },
+      { title: 'VANITY TIME', short: 'VANITY', ko: '스타일링', start: 515, end: 535, color: '#F8C9D7', dark: '#F3A9BF', img: 'app-vanity.webp',
+        scenarios: [
+          { id: 'daily', name: '데일리 스타일링 시나리오', desc: '시간이 지체되기 쉬운 스타일링 구간을 잡아주는 시나리오',
+            slots: [
+              ['아까 샤워하면서 고민했던 그 옷, 지금 입고 있나요?', '향수나 액세서리 같은 디테일도 슬슬 마무리 해 볼까요?'],
+              ['이제 옷 다 입고 거울 앞에 앉았겠죠?', '오늘은 어떤 분위기의 메이크업을 할까요?'],
+              ['메이크업을 거의 마쳐야 할 시간이에요.', '이제 머리 만지기 시작해야 스프레이까지 뿌릴 수 있어요.'],
+              ['거울은 이제 그만 봐도 충분히 완벽해요! 더 건드리면 늦어요!', '이제 거울 속 나와 작별 인사 할 시간! 1분 뒤에는 무조건 현관문 손잡이를 잡고 있어야 해요.']
+            ] },
+          { id: 'full', name: '풀세팅 하는 날 시나리오', desc: '특별한 날, 여유로운 페이스로 완벽하게 세팅하는 시나리오',
+            lines: ['오늘 약속의 주인공은 바로 나! 어떤 스타일로 시선을 사로잡을까요?', '머리부터 발끝까지 완벽하게, 오늘 분위기에 찰떡인 스타일링을 시작해요.'] },
+          { id: 'minimal', name: '미니멀 외출 시나리오', desc: '가벼운 동네 외출을 위한 심플한 시나리오',
+            lines: ['옷장 앞에서의 고민은 패스! 가장 편안하고 익숙한 옷으로 쓱 입고 나가요.', '가벼운 외출이니까 준비도 가볍고 빠르게!'] }
+        ] },
+      { title: 'ENTRY TIME', short: 'ENTRY', ko: '현관', start: 535, end: 540, color: '#F8E3A0', dark: '#F4D77E', img: 'app-entry.webp',
+        scenarios: [
+          { id: 'daily', name: '데일리 현관 시나리오', desc: '잊는 물건 없이 문을 나서도록 챙겨주는 마무리 시나리오',
+            slots: [
+              ['이제 출발할 준비를 해볼까요?', '가방부터 열고 오늘 꼭 필요한 물건들을 쏙쏙 챙겨봐요!'],
+              ['제일 중요한 에어팟, 지갑, 카드 챙겼나요?', '빼놓고 나가면 하루 종일 찝찝한 것들, 지금 매의 눈으로 스캔해 봅시다!'],
+              ['외출 준비 끝! 완벽해요. 이제 진짜 출발 할 시간입니다.', '오늘 하루도 기분 좋게, 힘차게 출발해 봐요!'],
+              ['이미 조금 늦어버렸어요. 지금 뛰어가면 버스 탈 수 있어요!', '지금 시간은... 대중교통으론 무리! 얼른 택시 앱부터 켤까요?']
+            ] },
+          { id: 'pack', name: '바리바리 챙겨 나가는 날 시나리오', desc: '챙길 게 산더미인 날, 빠뜨리는 물건 없게 돕는 시나리오',
+            lines: ['보조배터리, 충전기, 이어폰... 오늘 하루 든든하게 버틸 생존템들 모두 챙겼는지 싹 다 확인해 봐요!', '나가기 전에 가방 속 한 번만 더 스캔 쫙 돌려볼까요? 필수템들 꼭꼭 확인!'] },
+          { id: 'rush', name: '지각 위기 탈출 시나리오', desc: '최단 루트로 문 밖을 나서는 스피드 100% 시나리오',
+            lines: ['다른 건 다 두고 가더라도 오늘 절대 없으면 안 되는 필수템 딱 3개만 먼저 챙겨볼까요?', '옷매무새는 이따 엘리베이터 거울로 보고, 지금은 무조건 현관 밖으로 나가는 게 목표예요!'] }
+        ] }
+    ];
+    const voice = VOICES.find((v) => v.id === st.voice) || VOICES[0];
+    const sw = (on) => ({ track: on ? '#7FD3C8' : '#D6D6D6', side: on ? 'flex-end' : 'flex-start' });
+    const voices = VOICES.map((v) => ({
+      name: v.name, dot: v.dot, sel: v.id === st.voice,
+      bg: v.id === st.voice ? v.dot : '#F2F2F2',
+      pick: () => { this.setState({ voice: v.id }); this.speak('voice-' + v.id, '좋은 아침이에요! 오늘도 함께 준비해요.', v); }
+    }));
+    const steps = STEPS.map((s, i) => ({
+      short: s.short, img: s.img, sel: i === st.step,
+      bg: i === st.step ? s.color : '#F2F2F2',
+      op: st.stepOn[i] ? 1 : 0.45,
+      pick: () => this.setState({ step: i })
+    }));
+    const S = STEPS[st.step];
+    const on = st.stepOn[st.step];
+    const cur = Object.assign({ n: st.step + 1, title: S.title, ko: S.ko, on, op: on ? 1 : 0.45,
+      toggle: () => { const n = st.stepOn.slice(); n[st.step] = !on; this.setState({ stepOn: n }); }
+    }, sw(on));
+    const pickedId = st.pick[st.step];
+    const scenarios = S.scenarios.map((sc) => ({
+      name: sc.name, desc: sc.desc, sel: sc.id === pickedId,
+      bg: sc.id === pickedId ? S.color : '#F2F2F2',
+      ring: sc.id === pickedId ? '#3E3E3E' : '#C9C9C9',
+      dot: sc.id === pickedId ? '#3E3E3E' : 'transparent',
+      pick: () => { const n = st.pick.slice(); n[st.step] = sc.id; this.setState({ pick: n }); }
+    }));
+    const picked = S.scenarios.find((sc) => sc.id === pickedId) || S.scenarios[0];
+    const line = (key, text) => {
+      const id = st.step + '-' + key;
+      const playing = st.playing === id;
+      return {
+        text, playing, idle: !playing,
+        aria: playing ? '재생 멈추기' : '미리 듣기: ' + text,
+        btnBg: playing ? S.dark : '#FFFEFC',
+        play: () => this.speak(id, text, voice)
+      };
+    };
+    let messages;
+    if (picked.slots) {
+      const len = S.end - S.start;
+      const times = [S.start, S.start + Math.round(len * 0.4), S.end - 2, S.end + 3];
+      const labels = ['시작할 때', '진행 중', '다음 단계 안내', '늦어질 때'];
+      messages = picked.slots.map((lines, i) => ({
+        hasTime: true, time: this.fmt(times[i]), slot: labels[i],
+        lines: lines.map((t, j) => line(picked.id + i + '-' + j, t))
+      }));
+    } else {
+      messages = [{ hasTime: false, time: '', slot: '', lines: picked.lines.map((t, j) => line(picked.id + j, t)) }];
+    }
+    const m = sw(st.master);
+    return {
+      master: st.master, masterTrack: m.track, masterSide: m.side,
+      bodyOp: st.master ? 1 : 0.45,
+      toggleMaster: () => this.setState({ master: !st.master }),
+      voices, voiceDesc: voice.desc,
+      volume: st.volume,
+      setVolume: (e) => this.setState({ volume: Number(e.target.value) }),
+      steps, cur, scenarios, messages
+    };
+  }
+}
+
+return Component;})();
+DCAPP.S["Profile"]=(function(){
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+
+return Component;})();
+
+(function(){
+  const root=document.getElementById('dcApp'); if(!root) return;
+  const tpls={}; document.querySelectorAll('#dcTpl template').forEach(t=>tpls[t.dataset.screen]=t.content);
+  let cur=null, inst=null, name=null, raf=0;
+  const get=(sc,p)=>{p=p.trim(); if(p==='true')return true; if(p==='false')return false; if(/^-?\d+(\.\d+)?$/.test(p))return +p;
+    return p.split('.').reduce((o,k)=>o==null?undefined:o[k],sc)};
+  const one=/^\s*\{\{([^}]+)\}\}\s*$/;
+  const interp=(s,sc)=>s.replace(/\{\{([^}]+)\}\}/g,(_,p)=>{const v=get(sc,p);return v==null?'':String(v)});
+  function build(src,sc,out){
+    for(const n of src.childNodes){
+      if(n.nodeType===3){out.push(document.createTextNode(interp(n.data,sc)));continue}
+      if(n.nodeType!==1) continue;
+      const tag=n.localName;
+      if(tag==='sc-for'){const m=n.getAttribute('list').match(one); const list=m?get(sc,m[1]):null; const as=n.getAttribute('as')||'item';
+        (list||[]).forEach((it,i)=>build(n,Object.assign(Object.create(sc),{[as]:it,$index:i}),out)); continue}
+      if(tag==='sc-if'){const m=n.getAttribute('value').match(one); if(m&&get(sc,m[1])) build(n,sc,out); continue}
+      const el=n.cloneNode(false); el.__h={};
+      for(const a of [...n.attributes]){
+        const nm=a.name;
+        if(nm.startsWith('hint-')){el.removeAttribute(nm);continue}
+        if(nm.startsWith('on')){el.removeAttribute(nm); const m=a.value.match(one); if(m){const f=get(sc,m[1]); if(typeof f==='function') el.__h[nm.slice(2)]=f} continue}
+        el.setAttribute(nm,interp(a.value,sc));
+      }
+      const kids=[]; build(n,sc,kids); kids.forEach(k=>el.appendChild(k)); out.push(el);
+    }
+  }
+  function morph(a,b){
+    if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
+    if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+    for(const at of [...a.attributes]) if(!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+    for(const at of [...b.attributes]) if(a.getAttribute(at.name)!==at.value) a.setAttribute(at.name,at.value);
+    if(a.localName==='input'&&document.activeElement!==a&&b.hasAttribute('value')&&a.value!==b.getAttribute('value')) a.value=b.getAttribute('value');
+    bind(a,b.__h||{});
+    const ac=[...a.childNodes], bc=[...b.childNodes];
+    bc.forEach((c,i)=>{ if(i<ac.length) morph(ac[i],c); else a.appendChild(c) });
+    for(let i=bc.length;i<ac.length;i++) ac[i].remove();
+  }
+  function bind(el,h){
+    el.__cur=h; el.__on=el.__on||{};
+    for(const t in h) if(!el.__on[t]){ el.__on[t]=true; el.addEventListener(t,e=>{const f=el.__cur&&el.__cur[t]; if(f) f(e)}) }
+  }
+  function bindTree(el){ if(el.nodeType!==1) return; bind(el,el.__h||{}); [...el.children].forEach(bindTree) }
+  function render(){
+    raf=0; if(!inst) return;
+    const vals=inst.renderVals()||{}; const out=[]; build(tpls[name],vals,out);
+    const frag=document.createElement('div'); out.forEach(o=>frag.appendChild(o));
+    if(!cur){ root.innerHTML=''; [...frag.childNodes].forEach(c=>{root.appendChild(c)}); [...root.children].forEach(bindTree); cur=true; return }
+    const ac=[...root.childNodes], bc=[...frag.childNodes];
+    bc.forEach((c,i)=>{ if(i<ac.length) morph(ac[i],c); else { root.appendChild(c); bindTree(c) } });
+    for(let i=bc.length;i<ac.length;i++) ac[i].remove();
+  }
+  DCAPP.schedule=()=>{ if(!raf) raf=requestAnimationFrame(render) };
+  function go(n){
+    if(!tpls[n]) return;
+    try{ inst&&inst.componentWillUnmount&&inst.componentWillUnmount() }catch(e){}
+    name=n; cur=null; inst=new DCAPP.S[n]({}); render();
+  }
+  root.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]'); if(!a||!root.contains(a)) return;
+    const m=a.getAttribute('href').match(/^([A-Za-z0-9_]+)\.dc\.html/); if(m){ e.preventDefault(); go(m[1]) }
+  });
+  go('Main');
+})();
+
+}
+</script>
+</body></html>
